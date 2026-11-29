@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "packs": [
+    {
+      "name": "statusline",
+      "installedAt": "2026-11-29T17:56:14.684Z",
+      "via": "add-pack",
+      "cliVersion": "1.6.1",
+      "manifestSha256": "9da65ce480ff3aa7914b13167e6fa81e811c08ffbc1ab538f447560a50aa0bcd",
+      "files": [
+        {
+          "path": ".claude/hooks/statusline-layout.mjs",
+          "sha256": "709ca53a70fc79124f719e7eff864d700fa45543b2f1edb2b70a16fbdf2f95dc"
+        },
+        {
+          "path": ".claude/hooks/statusline.mjs",
+          "sha256": "ea6f4af769a46aece0c3881c3ca9031246590bcae6a7e8c9764a56264eb4765b"
+        },
+        {
+          "path": ".claude/skills/subagent-rows/.claude-plugin/plugin.json",
+          "sha256": "58afa49b36276f950d5f31525f528970de0a480b680918eb9e342a10ee8eeded"
+        },
+        {
+          "path": ".claude/skills/subagent-rows/hooks/hooks.json",
+          "sha256": "8637ac3cd170c14cfc163513ec5a5ff6285d3dc02dad244ccc44a1eee45ca152"
+        },
+        {
+          "path": ".claude/skills/subagent-rows/hooks/register.mjs",
+          "sha256": "361c16eb8541ed0ced5806d0f62a5381139214740f80f760198140ef2a510943"
+        },
+        {
+          "path": ".claude/skills/subagent-rows/hooks/row-format.mjs",
+          "sha256": "b1bac6187cacd8dfd52037d51d4f3ee8352c968bf20117b952e84beb77a032c4"
+        }
+      ],
+      "wiring": {
+        "applied": [],
+        "skipped": [
+          {
+            "item": "settingsTopLevel:statusLine",
+            "reason": "already set in .claude/settings.json to the identical value"
+          }
+        ]
+      },
+      "dropped": []
+    }
+  ]
+}

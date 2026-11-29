@@ -13,6 +13,8 @@ tools/deploy/node_modules/
 # The lock and the base snapshot are meant to be committed, so the next
 # `--update` has a real base. The staged update and add-pack stay ignored.
 !.groundwork/groundwork.lock.json
+# The installed-packs ledger too: without it `--update` cannot see a pack.
+!.groundwork/installed-packs.json
 !.groundwork/base/
 
 # A worktree the harness creates lands here as a full independent checkout;
