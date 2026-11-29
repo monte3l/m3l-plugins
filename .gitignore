@@ -10,3 +10,11 @@ tools/deploy/node_modules/
 .groundwork/*
 !.groundwork/adoption-report.md
 !.groundwork/customization-report.md
+# The lock and the base snapshot are meant to be committed, so the next
+# `--update` has a real base. The staged update and add-pack stay ignored.
+!.groundwork/groundwork.lock.json
+!.groundwork/base/
+
+# A worktree the harness creates lands here as a full independent checkout;
+# without this, linters scanning `.` double-visit that copy.
+.claude/worktrees/
