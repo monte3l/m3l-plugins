@@ -146,7 +146,6 @@ Background, not policy: this explains the Scorecard results for anyone who looks
 | Check | Score | Why it stays |
 | --- | --- | --- |
 | Branch-Protection | 8 | The top tier asks for two approvals. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Every other protection is on: a code-owner approval, approval of the last push, stale-review dismissal, an up-to-date branch, required checks, signed commits, and no force-push or deletion |
-| Code-Review | 6 | The first commit landed before the `main` ruleset existed, because a ruleset cannot be applied to an empty repository. Every PR since needs a code-owner approval, so the approved share rises as PRs merge. The alert is dismissed only until the score reaches 10 |
 | Maintained | 0 | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-10-20, so it resolves itself in January 2027 |
 
 The `lint` and `property` lanes of `verify.yml` also install packages (`eslint` and `fast-check`, with their dependencies). Both install with `--ignore-scripts` from a committed lockfile, hold read-only permissions and no secrets, and are Dependabot-tracked with a one-week cooldown. The scripts in `bin/` still use only the Node standard library.
