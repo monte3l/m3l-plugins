@@ -16,8 +16,8 @@
         "source": "git-subdir",
         "url": "https://github.com/monte3l/m3l-groundwork.git",
         "path": "packages/plugin",
-        "ref": "@monte3l/groundwork@1.6.1",
-        "sha": "d00465a6508c73e9da8225211665c493177eec6e"
+        "ref": "@monte3l/groundwork@1.6.2",
+        "sha": "dc1ea0b49cb2a617b7a43af8253bc1b017025ac6"
       },
       "metadata": {
         "m3l": {
