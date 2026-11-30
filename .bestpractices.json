@@ -282,7 +282,7 @@
   "security_review_status": "Unmet",
   "security_review_justification": "No independent security review has been done; the maintainers' own analysis is in https://github.com/monte3l/m3l-plugins/blob/main/docs/assurance-case.md.",
   "two_person_review_status": "Met",
-  "two_person_review_justification": "The main ruleset requires an approval from a code owner who is not the author, with no bypass. Every merged pull request so far carries one from giulmonte.",
+  "two_person_review_justification": "The main ruleset requires an approval from a code owner who is not the author, with no bypass. Every merged pull request carries one. As of 2026-11-30, giulmonte approved all 46 pull requests enri3l wrote. The 53 opened by an App were approved by either owner, so an approval by enri3l of a release App pull request for their own release has no second human reviewer in effect. See https://github.com/monte3l/m3l-plugins/blob/main/GOVERNANCE.md#bus-factor.",
   "contributors_unassociated_status": "Unmet",
   "contributors_unassociated_justification": "Both people with access belong to the monte3l organization; see https://github.com/monte3l/m3l-plugins/blob/main/GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet.",
   "code_review_standards_status": "Met",

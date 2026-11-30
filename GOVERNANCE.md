@@ -66,7 +66,7 @@ This satisfies `access_continuity`, which allows a small project to rely on keys
 
 ## Bus factor
 
-Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves every change, but one person has written all of them: 14 of 14 merged pull requests were authored by `enri3l` (or by the release App on their behalf) and approved by `giulmonte`. Growing past 1 means the second owner also authoring changes and driving the pin workflow alone. It is on the [roadmap](ROADMAP.md).
+Today's bus factor is **1**, stated plainly. Both owners have full access and one of them approves every change, but one person has written all of them: as of 2026-11-30, `enri3l` authored 46 of the 99 merged pull requests, each approved by `giulmonte`, and the other 53 were opened by an App (the release App, Dependabot and the sync App). Of those, `giulmonte` approved 26, `enri3l` approved 25 and both approved 2. `giulmonte` has authored none. An App's pull request has the App as its author, so the ruleset accepts an approval from either owner. When `enri3l` approves a release App pull request for a release they published, the change has no second human reviewer in effect. Only the 46 pull requests `enri3l` wrote are known to have been reviewed by someone other than their source. Growing past 1 means the second owner also authoring changes and driving the pin workflow alone. It is on the [roadmap](ROADMAP.md).
 
 ## Gold-level criteria this project does not meet
 
@@ -75,7 +75,7 @@ Two Gold criteria cannot honestly be met today. Each is recorded **Unmet** in `.
 - **`bus_factor`** needs two or more people who can run the project. See above.
 - **`contributors_unassociated`** needs at least two significant contributors who are not affiliated with the same organization. Both people with access belong to `monte3l`, so more contribution from either leaves it Unmet. It needs a significant contributor from outside the organization.
 
-`two_person_review` is **Met**: the ruleset requires an approval from someone other than the author, and the recent history carries one on every merged pull request.
+`two_person_review` is **Met**: the ruleset requires an approval from someone other than the author, and every merged pull request carries one. The 46 pull requests `enri3l` wrote were all approved by `giulmonte`. The 53 opened by an App were approved by either owner, so a release App pull request that `enri3l` approved for their own release is Met by the rule's wording and not by a second pair of eyes (see "Bus factor").
 
 `signed_releases` is not applicable, because the repository publishes no releases. `version_tags_signed` is **Unmet**, because the criterion only allows Met or Unmet, and it is only suggested: the repository creates no tags to sign. Every plugin pin is a tag in the plugin's own repository, checked by `bin/check-catalog.mjs`.
 
