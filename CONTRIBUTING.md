@@ -79,6 +79,7 @@ tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .
 | --- | --- | --- | --- |
 | Unit tests with the coverage gate | `ubuntu-latest`, on the Node major in `.node-version` | Every pull request and every push to `main` | The `Checks` job. A failure names the test, and a missed gate prints the coverage table |
 | Property tests | `ubuntu-latest`, same Node | Every pull request and push | The `Property tests` job. A failure prints the seed and the shrunk counterexample |
+| Unit tests, property tests and the docs kit on the Maintenance lines | `ubuntu-latest`, on Node 24 (`lts/-1`) and Node 22 (`lts/-2`) | Every pull request and push | The `Verify (Node 24, previous LTS)` and `Verify (Node 22, Maintenance LTS)` jobs. They run the newest release of each line |
 | Lint | `ubuntu-latest`, same Node | Every pull request and push | The `Lint` job lists each ESLint finding with its file and line |
 | Catalog and smoke install | `ubuntu-latest`, with the network | Every pull request and push | The `Catalog` and `Plugin` jobs |
 
