@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Pins fast-check, the property-based test library for the parsers in bin/lib/, by a committed lockfile's integrity hash.",
   "devDependencies": {
-    "fast-check": "4.10.2"
+    "fast-check": "4.11.0"
   }
 }
