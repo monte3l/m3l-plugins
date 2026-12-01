@@ -10,7 +10,9 @@ name: Verify
 # packages), `lint` (ESLint over the JavaScript), `property` (fast-check
 # property tests), `catalog` (every pin against its release tag and
 # plugin.json), `plugin` (Claude Code validates the catalog and installs every
-# listed plugin), `dco`.
+# listed plugin), `node-lts-1` and `node-lts-2` (the tests, the property tests
+# and the docs kit on Node's Maintenance lines, see "Node LTS policy" in the
+# org blueprint), `dco`.
 #
 # Three lanes install packages, each from its own directory whose committed
 # lockfile pins them by integrity hash: `plugin` (tools/ci/, Claude
@@ -147,6 +149,47 @@ jobs:
       # it, cloning each pinned commit.
       - run: bin/smoke-install.sh
 
+  # The Maintenance lanes: separate jobs, never a matrix, and `lts/-K` rather
+  # than a number because the org's `Node pin` item refuses a number after
+  # `node-version:`. `lts/-1` is Node 24 and `lts/-2` is Node 22 (end of life
+  # 2027-04-30; delete its lane and drop it from `needs` then). They run what
+  # `bin/` and the tests need from Node: the unit tests, the property tests and
+  # the docs kit. ESLint, the catalog check and the plugin lane do not depend
+  # on Node's version and stay where they are. The alias is the newest release
+  # of each line, so these lanes do not test the oldest 22 (the tests and the
+  # docs kit pass from 22.0.0, checked by hand).
+  node-lts-1:
+    name: Verify (Node 24, previous LTS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/-1
+      - run: npm ci --ignore-scripts --prefix tests/property
+      - run: node --test "tests/*.test.mjs"
+      - run: node --test "tests/property/*.property.test.js"
+      - run: node design/source/docs-kit/build.mjs --check
+
+  node-lts-2:
+    name: Verify (Node 22, Maintenance LTS)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: lts/-2
+      - run: npm ci --ignore-scripts --prefix tests/property
+      - run: node --test "tests/*.test.mjs"
+      - run: node --test "tests/property/*.property.test.js"
+      - run: node design/source/docs-kit/build.mjs --check
+
   # The DCO, enforced by the server and not only by a local hook. Every
   # non-merge commit a pull request adds must carry a `Signed-off-by: Name
   # <email>` trailer whose email is the commit's author or committer email, so
@@ -221,7 +264,7 @@ jobs:
   verify:
     name: verify
     runs-on: ubuntu-latest
-    needs: [checks, lint, property, catalog, plugin, dco]
+    needs: [checks, lint, property, catalog, plugin, node-lts-1, node-lts-2, dco]
     if: always()
     timeout-minutes: 5
     steps:
