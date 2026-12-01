@@ -74,7 +74,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 | `docs-live.yml` | daily | Nothing. A failure shows as a failed run | None |
 | `environments.yml` | weekly, manual | Mints an App token that deletes stale GitHub environments | `JANITOR_APP_*`, secrets of the `env-janitor` environment, restricted to `main` |
 
-The `verify` workflow is the one required lane aggregate. Its jobs are `checks`, `lint`, `property`, `catalog`, `plugin` and `dco`, and the final `verify` job passes only when every one of them reports `success`.
+The `verify` workflow is the one required lane aggregate. Its jobs are `checks`, `lint`, `property`, `catalog`, `plugin`, `node-lts-1`, `node-lts-2` and `dco`, and the final `verify` job passes only when every one of them reports `success`.
 
 ## The docs site
 
