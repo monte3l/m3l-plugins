@@ -4,6 +4,8 @@
 
 The model is a **small-team, owner-run** one: no board and no vote. It exists to satisfy the [OpenSSF Best Practices](https://www.bestpractices.dev/projects/15760) Silver criteria `governance`, `roles_responsibilities` and `access_continuity`, and Baseline `OSPS-GV-01` and `OSPS-GV-04`. It also records, in plain terms, the Gold criteria this project cannot meet.
 
+This file adds to the [organization's governance](https://github.com/monte3l/.github/blob/main/GOVERNANCE.md), which also covers emergency changes, what happens when someone leaves and where to take a concern. It may tighten those rules but never loosens them.
+
 ## Decision-making
 
 - **Day-to-day changes** (a pin bump, a docs fix, a CI change) are proposed as a pull request by one owner and approved by the other. The `main` ruleset requires one approval from a code owner who is not the author, approval of the last push, resolved review threads, signed commits and the required checks. Its bypass list is empty, so nobody can skip any of it.
@@ -12,7 +14,7 @@ The model is a **small-team, owner-run** one: no board and no vote. It exists to
 - **Disputes.** The two owners decide together. If they disagree, the change does not merge: the ruleset needs both. A contributor who disagrees with a decision can reopen it in the issue.
 - **Security decisions** (triaging a report, accepting or dismissing a Scorecard finding) follow [`SECURITY.md`](SECURITY.md).
 
-If one owner is unavailable, the other cannot merge their own pull request. The only way around that is to switch the ruleset to `disabled` and back, which GitHub logs, and which is reserved for the emergency in "Access continuity".
+If one owner is unavailable, the other cannot merge their own pull request. The only way around that is to switch the ruleset to `disabled` and back, which GitHub logs, and which is reserved for the emergencies the [organization's governance](https://github.com/monte3l/.github/blob/main/GOVERNANCE.md#emergency-changes) lists, with its 24-hour reset and record.
 
 ## Roles
 
@@ -57,7 +59,7 @@ Each plugin is a separate product with its own repository, maintainers' checks a
 
 If one owner becomes unavailable, the other must still be able to triage, merge and respond to a report within about a week. Two things make that true today:
 
-- **Both owners hold GitHub administration independently.** Either can manage the `main` ruleset, the organization's secrets and the two GitHub App installations (`monte3l-release`, `monte3l-env-janitor`) without the other.
+- **Both owners hold GitHub administration independently.** Either can manage the `main` ruleset, the organization's and the repository's secrets (including the environment secrets) and the four GitHub App installations (release, environment cleanup, sync and audit) without the other.
 - **The `main` ruleset requires signed commits, not a particular key.** Signing is configured per machine, so a lost key blocks commits only until its owner configures a new one.
 
 Beyond that, each owner keeps an **emergency access kit** for their own accounts: recovery codes, and a backup and revocation certificate for their signing key, held in a password manager's emergency-access feature or an equivalent sealed offline copy. The kit and its executor are not described here, because naming a person or storing a secret in a public repository would defeat the purpose. Recovery uses GitHub's ordinary account-recovery flows and `gh api` calls against the ruleset, both already documented.
