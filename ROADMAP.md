@@ -8,8 +8,8 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Now
 
-- Keep every listed plugin's pin current. The `Pins` workflow opens a pull request when a plugin repository publishes a release, and a daily run opens an issue for any pin it missed. (ongoing: true)
-- Hold the quality gates: 80% coverage of `bin/`, ESLint, the property tests, and every required check on `main`. (ongoing: true)
+- Keep every listed plugin's pin current. The `Pins` workflow opens a pull request when a plugin repository publishes a release, and a daily run opens an issue for any pin it missed. (ongoing: true) (tracker: M3L-102)
+- Hold the quality gates: 80% coverage of `bin/`, ESLint, the property tests, and every required check on `main`. (ongoing: true) (tracker: M3L-103)
 
 ## Next 12 months
 
@@ -17,9 +17,9 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Known limits
 
-- **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can run the pin workflow alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet).
+- **One person authors changes.** The second owner approves every change today. What is missing is a second person who also authors changes and can run the pin workflow alone. There is no committed date. See [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet). (tracker: M3L-104)
 - **One Scorecard check is low until time passes.** `Maintained` scores 0 while the repository is under 90 days old. It was created on 2026-10-20, so it clears around 2027-01-18. The Scorecard project's `docs/checks.md` says the check only succeeds if a project is more than 90 days old, and the Scorecard API reports the same reason (read 2026-11-30). Nothing to do but wait. (tracker: M3L-62)
-- **The `verify.yml` lane runs an install script.** The lane that installs `@anthropic-ai/claude-code` runs its install script, because that script fetches the native binary. It is an accepted risk. Re-check it each time Anthropic changes how the package installs: if a release makes the script unnecessary, the lane moves to `--ignore-scripts` like the other lanes.
+- **The `verify.yml` lane runs an install script.** The lane that installs `@anthropic-ai/claude-code` runs its install script, because that script fetches the native binary. It is an accepted risk. Re-check it each time Anthropic changes how the package installs: if a release makes the script unnecessary, the lane moves to `--ignore-scripts` like the other lanes. (tracker: M3L-105)
 
 ## Unverified
 
