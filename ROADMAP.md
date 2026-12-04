@@ -8,8 +8,8 @@ What this project intends to do, and not do, over roughly the next year. It list
 
 ## Now
 
-- Keep every listed plugin's pin current. The `Pins` workflow opens a pull request when a plugin repository publishes a release, and a daily run opens an issue for any pin it missed. (ongoing: true) (tracker: M3L-102)
-- Hold the quality gates: 80% coverage of `bin/`, ESLint, the property tests, and every required check on `main`. (ongoing: true) (tracker: M3L-103)
+- Keep every listed plugin's pin current. The `Pins` workflow opens a pull request when a plugin repository publishes a release, and a daily run opens an issue for any pin it missed. (ongoing: true)
+- Hold the quality gates: 80% coverage of `bin/`, ESLint, the property tests, and every required check on `main`. (ongoing: true)
 
 ## Next 12 months
 
