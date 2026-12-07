@@ -12,6 +12,12 @@ updates:
       default-days: 7
     labels:
       - dependencies
+    # Minor and patch updates arrive as one grouped pull request per entry,
+    # which the dependabot-automerge workflow approves and merges. A major
+    # update stays a pull request of its own and waits for a person.
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/ci/ pins the Claude Code version verify.yml installs. A bump
   # can change how the plugin is validated, so it arrives as a reviewed PR with
@@ -26,6 +32,9 @@ updates:
       default-days: 1
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/deploy/ pins the wrangler version docs.yml deploys with. A bump
   # can change how the site is published, so it arrives as a reviewed PR with a
@@ -40,6 +49,9 @@ updates:
       default-days: 1
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   # tools/dev/ pins the ESLint version the `lint` lane runs, and
   # tests/property/ pins fast-check. Both are test-time tools, never shipped,
@@ -55,6 +67,9 @@ updates:
       default-days: 7
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
 
   - package-ecosystem: npm
     directory: /tests/property
@@ -66,3 +81,6 @@ updates:
       default-days: 7
     labels:
       - dependencies
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
