@@ -34,8 +34,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-prompt-optimizer.git",
-        "ref": "m3l-prompt-optimizer--v1.1.5",
-        "sha": "57dea2d8f486e10c99db74658e171fdb14c47349"
+        "ref": "m3l-prompt-optimizer--v1.1.6",
+        "sha": "412c05db73042f0e6bab40f4f98183bc588f40b1"
       },
       "metadata": {
         "m3l": {
