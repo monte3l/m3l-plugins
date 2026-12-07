@@ -57,7 +57,7 @@ A forged dispatch can at worst open a pull request for a release that really exi
 
 ## Workflows
 
-Every workflow starts with `permissions: {}` or `contents: read`, and each job sets only what it needs. Every action is pinned to a commit SHA. No workflow uses `pull_request_target` or `workflow_run`.
+Every workflow starts with `permissions: {}` or `contents: read`, and each job sets only what it needs. Every action is pinned to a commit SHA. No workflow uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it has no checkout and no action, reads event data only through `env`, and skips a run from a fork.
 
 | Workflow | Trigger | Writes | Secrets |
 | --- | --- | --- | --- |
@@ -74,6 +74,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 | `docs-live.yml` | daily | Nothing. A failure shows as a failed run | None |
 | `dependabot-automerge.yml` | pull request from Dependabot | Nothing itself. The shared `monte3l/.github` workflow it calls mints an App token that approves a patch or minor update and turns on auto-merge, or labels a major `major-update` | `DEPENDABOT_APP_*` (organization Dependabot secrets) |
 | `environments.yml` | weekly, manual | Mints an App token that deletes stale GitHub environments | `JANITOR_APP_*`, secrets of the `env-janitor` environment, restricted to `main` |
+| `failure-notice.yml` | a run of any other workflow on `main` that fails or times out | Nothing. Posts one line to Slack | `SLACK_ALERTS_WEBHOOK_URL`, secret of the `slack-alerts` environment, restricted to `main` |
 
 The `verify` workflow is the one required lane aggregate. Its jobs are `checks`, `lint`, `property`, `catalog`, `plugin`, `node-lts-1`, `node-lts-2` and `dco`, and the final `verify` job passes only when every one of them reports `success`.
 
