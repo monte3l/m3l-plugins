@@ -61,7 +61,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 
 | Workflow | Trigger | Writes | Secrets |
 | --- | --- | --- | --- |
-| `verify.yml` | push to `main`, pull request | Nothing | None |
+| `verify.yml` | push to `main`, pull request, merge queue | Nothing | None |
 | `dependency-review.yml` | pull request | Nothing | None |
 | `gitleaks.yml` | push, pull request, weekly, manual | Nothing | `GITLEAKS_LICENSE` |
 | `reuse.yml`, `workflow-lint.yml` | push, pull request | Nothing | None |
@@ -72,6 +72,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 | `pins.yml` | daily, `release-published`, manual | `issues: write` in `check`. `bump` mints a repository-scoped App token with `contents: write` and `pull-requests: write` | `RELEASE_APP_*` |
 | `docs.yml` | push to `main`, manual | Deploys the site to Cloudflare | `CLOUDFLARE_*`, secrets of the `docs-cloudflare` environment, restricted to `main` |
 | `docs-live.yml` | daily | Nothing. A failure shows as a failed run | None |
+| `dependabot-automerge.yml` | pull request from Dependabot | Nothing itself. The shared `monte3l/.github` workflow it calls mints an App token that approves a patch or minor update and turns on auto-merge, or labels a major `major-update` | `DEPENDABOT_APP_*` (organization Dependabot secrets) |
 | `environments.yml` | weekly, manual | Mints an App token that deletes stale GitHub environments | `JANITOR_APP_*`, secrets of the `env-janitor` environment, restricted to `main` |
 
 The `verify` workflow is the one required lane aggregate. Its jobs are `checks`, `lint`, `property`, `catalog`, `plugin`, `node-lts-1`, `node-lts-2` and `dco`, and the final `verify` job passes only when every one of them reports `success`.
