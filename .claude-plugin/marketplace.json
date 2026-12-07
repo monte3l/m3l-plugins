@@ -52,8 +52,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-output-governor.git",
-        "ref": "m3l-output-governor--v1.0.2",
-        "sha": "3f88e45164c2c550e48693102cf4254e8b960d0d"
+        "ref": "m3l-output-governor--v1.1.0",
+        "sha": "61fb24bbdfa1fe59ddcc1b87c187499823d92266"
       },
       "metadata": {
         "m3l": {
