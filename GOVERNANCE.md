@@ -81,4 +81,4 @@ Two Gold criteria cannot honestly be met today. Each is recorded **Unmet** in `.
 
 `signed_releases` is not applicable, because the repository publishes no releases. `version_tags_signed` is **Unmet**, because the criterion only allows Met or Unmet, and it is only suggested: the repository creates no tags to sign. Every plugin pin is a tag in the plugin's own repository, checked by `bin/check-catalog.mjs`.
 
-Closing the first two means onboarding a second active maintainer and an outside contributor, not a code or process change. See [`ROADMAP.md`](ROADMAP.md).
+Neither is a code or process change. `bus_factor` closes when the second owner also authors changes and drives the pin workflow alone, which needs no new person. `contributors_unassociated` is not expected to close: the organization stays at its two members, so no significant contributor from outside it is planned. See [`ROADMAP.md`](ROADMAP.md).
