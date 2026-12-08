@@ -16,8 +16,8 @@
         "source": "git-subdir",
         "url": "https://github.com/monte3l/m3l-groundwork.git",
         "path": "packages/plugin",
-        "ref": "@monte3l/groundwork@1.6.2",
-        "sha": "dc1ea0b49cb2a617b7a43af8253bc1b017025ac6"
+        "ref": "@monte3l/groundwork@1.7.0",
+        "sha": "8b750c3a73086afe415304828ee8661c00e562f0"
       },
       "metadata": {
         "m3l": {
@@ -70,8 +70,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-mentor.git",
-        "ref": "m3l-mentor--v2.1.3",
-        "sha": "875c742b4834a018d1ec3ccb233349f47a4dec5c"
+        "ref": "m3l-mentor--v2.2.0",
+        "sha": "63085531e8c9a8c90b1ace491daf01b0fbebdfd7"
       },
       "metadata": {
         "m3l": {
