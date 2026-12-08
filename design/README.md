@@ -6,8 +6,8 @@ styles the docs site at
 [plugins.monte3l.com](https://plugins.monte3l.com).
 
 - **Source:** [github.com/monte3l/m3l-design](https://github.com/monte3l/m3l-design)
-- **Version copied:** `v1.6.0`
-- **Last re-synced:** 2026-11-26
+- **Version copied:** `v1.6.1`
+- **Last re-synced:** 2026-12-08
 - **Date adopted:** 2026-10-20
 - **Tier:** vendored.
 
