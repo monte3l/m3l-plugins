@@ -43,6 +43,7 @@ Installed by `/customize`. None of it runs in CI; it only shapes Claude Code ses
 | `.claude/hooks/guard-git-push-signed.mjs` | Blocks `git push` when an outgoing commit is unsigned (imports `bin/lib/signed-range.mjs`) |
 | `.claude/hooks/guard-double-background.mjs` | Blocks a backgrounded command that also sets `run_in_background` |
 | `.claude/hooks/guard-secret-writes.mjs` | Blocks writing `.env*` files and literal tokens or keys. On Bash it is a best-effort text check; its limits are in the hook's header comment |
+| `.claude/hooks/guard-shell-portability.mjs` | Blocks a Bash command certain to fail in zsh or on macOS (bash-only syntax, GNU-only flags). Verbatim from the groundwork `harness-extras` pack |
 | `.claude/hooks/guard-readonly-agent-bash.mjs` | Best effort, asks by default. Limits the agents in its `READONLY_AGENTS` (`code-reviewer`, `silent-failure-hunter`, `Explore`) to a short list of read-only commands; the list is in the hook's header comment. Other agents and the main session pass untouched |
 | `.claude/hooks/statusline.mjs`, `.claude/hooks/statusline-layout.mjs` | Status line renderers. `env.GROUNDWORK_STATUSLINE_THEME` in `.claude/settings.json` selects the m3l-design palette |
 | `.claude/skills/subagent-rows/` | Project-local mod (`subagent-rows@skills-dir`) that draws the agent panel's rows, replacing the deprecated `subagentStatusLine`. Needs Claude Code 2.1.326+ and a trusted folder |

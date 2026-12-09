@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
   "kind": "m3l-groundwork/lock",
-  "baseVersion": "1.6.1",
+  "baseVersion": "1.7.0",
   "origin": "adopt",
   "tokens": {
     "PROJECT_NAME": "m3l-plugins",
     "YEAR": "2026"
   },
   "via": "update",
-  "updatedAt": "2026-11-29T12:45:00.000Z",
+  "updatedAt": "2026-12-09T18:29:28.031Z",
   "skip": [],
   "files": [
     {
@@ -86,8 +86,8 @@
     {
       "path": ".claude/hooks/guard-secret-writes.mjs",
       "source": "core",
-      "baseSha256": "8137b9cc41044165e568573dbc6e2fc66f1c535a32434e1c554cba7e78dee91a",
-      "status": "installed"
+      "baseSha256": "eead0949ba923e699d17ce316e3fee361e3a5d37b0c1ec650655086e6d21295a",
+      "status": "kept"
     },
     {
       "path": ".claude/hooks/inject-decision-gate.mjs",
@@ -128,8 +128,8 @@
     {
       "path": ".claude/settings.json",
       "source": "core",
-      "baseSha256": "8b5d132dc9e0ea1a30a37d6f0b80f5de5ecadef2c32d74144285e3f460cd309b",
-      "status": "installed"
+      "baseSha256": "7a4eb527972c166f3880aa5fa581d7c4faa548cd8f10ab72c80763a88099c01f",
+      "status": "kept"
     },
     {
       "path": ".claude/skills/creating-prs/SKILL.md",
@@ -152,7 +152,7 @@
     {
       "path": ".claude/skills/customize/domain-map.ts",
       "source": "skill",
-      "baseSha256": "ba76945b1245cbc5648ea759a63a816fc64f8dd48eca11e0e6fd7535411b48e0",
+      "baseSha256": "60b3bbc10369c267338c3f06a7aebc11eb3d751b89b0c0a838d4b66b224f2f31",
       "status": "installed"
     },
     {
@@ -170,7 +170,7 @@
     {
       "path": ".claude/skills/customize/pack-map.ts",
       "source": "skill",
-      "baseSha256": "e9fa45d46356e6583e222fdc0a6a25e5a9642ff4e2e166a8ad91517962826e4e",
+      "baseSha256": "58f21e636f54f65e7d7730f0de65385aa81cc1946b065802a87413cf7ae86136",
       "status": "installed"
     },
     {
@@ -194,7 +194,7 @@
     {
       "path": ".claude/skills/customize/update.md",
       "source": "skill",
-      "baseSha256": "f5e65cfc3db15a78ff63d5d90dfa1d0ae1e6a1958dabfd62abb624638316b696",
+      "baseSha256": "c93346f2af31a576617fe80529f58591d61c25daf206bda5acd1afb7109cb298",
       "status": "installed"
     },
     {
@@ -278,8 +278,8 @@
     {
       "path": ".github/workflows/dependency-review.yml",
       "source": "core",
-      "baseSha256": "7d5db4b6f7056ed45f9cb2e93c058dc9fdd9ecbedb5a11e2eb831f43c3765766",
-      "status": "installed"
+      "baseSha256": "470b1c350001a4ed55394b1a5b4bdd3f460d6d218b4d1e690e2f2572308a0fae",
+      "status": "kept"
     },
     {
       "path": ".github/workflows/security-audit.yml",
@@ -458,8 +458,8 @@
     {
       "path": "package.json",
       "source": "core",
-      "baseSha256": "c0a6e8ea5f1c8d58d550c1bd755bb35432017af6ea987d2437637742e100a39f",
-      "status": "installed"
+      "baseSha256": "02cd91eee1d18adf4bf596fcb8a6b08325ad2e927cbb8bb2a832296e1848bca7",
+      "status": "kept"
     },
     {
       "path": "pnpm-workspace.yaml",
@@ -501,6 +501,42 @@
       "path": "vitest.config.ts",
       "source": "core",
       "baseSha256": "c9e1d9594a0b97676980362718bdb0f21c875111eda66da426fdd12c91a515a6",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/statusline-layout.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "700c9e5056e820392004e806089659fe2441228ec6cbaad6e756a61de238229b",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/hooks/statusline.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "a2f979cde53056b484fa82e116a628660b26de3a18cb0575b30cff527c3e3f5e",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/register.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "ca26f7c890e5a57ef95fa8ff5236d982e9660bcbe5473e4b621de73be10f024e",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/row-format.mjs",
+      "source": "pack:statusline",
+      "baseSha256": "592163ab0648b9bb1ade0e407015ce3cfb3dccbeabacf46f5c8e2ce65f3bc15e",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/.claude-plugin/plugin.json",
+      "source": "pack:statusline",
+      "baseSha256": "58afa49b36276f950d5f31525f528970de0a480b680918eb9e342a10ee8eeded",
+      "status": "installed"
+    },
+    {
+      "path": ".claude/skills/subagent-rows/hooks/hooks.json",
+      "source": "pack:statusline",
+      "baseSha256": "8637ac3cd170c14cfc163513ec5a5ff6285d3dc02dad244ccc44a1eee45ca152",
       "status": "installed"
     }
   ]
