@@ -26,7 +26,8 @@ reviewer who wasn't in the room.
 - [ ] Add `Co-Authored-By:` footer when Claude authored the commit
 - [ ] Add `BREAKING CHANGE:` footer for `feat!:` commits
 - [ ] Run `git commit -s -m "..."` with the full message (`-s` adds the DCO
-      `Signed-off-by:` trailer this repo's `dco` lane requires)
+      `Signed-off-by:` trailer this repo's `dco` lane requires;
+      `.claude/hooks/require-signoff.sh` blocks a commit without it)
 
 ## Step 1 — Understand the change
 

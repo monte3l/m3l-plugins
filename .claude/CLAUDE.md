@@ -40,6 +40,7 @@ Installed by `/customize`. None of it runs in CI; it only shapes Claude Code ses
 | File | Purpose |
 | --- | --- |
 | `.claude/settings.json` | Deny rules for `.env*`, lockfiles and `.git/`; hook registrations; the status line |
+| `.claude/hooks/require-signoff.sh` | Runs first on Bash. Blocks a `git commit` without a DCO sign-off (`-s`, `--signoff`). Verbatim from the `monte3l/.github` blueprint; reads the command with `jq`, or `perl` without it, and fails closed |
 | `.claude/hooks/guard-git-push-signed.mjs` | Blocks `git push` when an outgoing commit is unsigned (imports `bin/lib/signed-range.mjs`) |
 | `.claude/hooks/guard-double-background.mjs` | Blocks a backgrounded command that also sets `run_in_background` |
 | `.claude/hooks/guard-secret-writes.mjs` | Blocks writing `.env*` files and literal tokens or keys. On Bash it is a best-effort text check; its limits are in the hook's header comment |
