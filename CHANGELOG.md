@@ -53,3 +53,4 @@ This repository publishes no releases. The catalog is the product: every change 
 - Moved `m3l-output-governor` to `m3l-output-governor--v1.1.0`.
 - Moved `m3l-mentor` to `m3l-mentor--v2.2.0`.
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.7.0`.
+- Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.8.1`.
