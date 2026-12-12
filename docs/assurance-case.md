@@ -19,7 +19,7 @@ The asset is the integrity of `.claude-plugin/marketplace.json` on `main`. Whoev
 | A malicious change merges | A compromised or careless account | Two-person review with no bypass, signed commits, two-factor authentication for the organization, required checks | `main` ruleset, `GOVERNANCE.md` |
 | CI is turned against the repository | Template injection, a pinned action replaced, a leaked token | Per-job permissions, `persist-credentials: false`, every action pinned to a SHA, values passed through `env:`, zizmor and actionlint on every change | `.github/workflows/`, `workflow-lint.yml` |
 | A secret leaks | A token committed or logged | Secret scanning with push protection, gitleaks on every push and pull request, narrow secret scope. The inventory is in `SECURITY.md` | `SECURITY.md#secrets-and-credentials` |
-| A dependency of the CI tools is compromised | A malicious version of `eslint`, `fast-check`, `wrangler` or Claude Code | Exact versions and integrity hashes in committed lockfiles, a cooldown on Dependabot bumps, `--ignore-scripts` on all but one lane, read-only tokens and no secrets in the lanes that install | `.github/dependabot.yml`, `verify.yml` |
+| A dependency of the CI tools is compromised | A malicious version of `eslint`, `fast-check`, `wrangler` or Claude Code | Exact versions and integrity hashes in committed lockfiles, a cooldown on Dependabot bumps, `--ignore-scripts` on every lane, read-only tokens and no secrets in the lanes that install | `.github/dependabot.yml`, `verify.yml` |
 
 ## Trust boundaries
 
@@ -55,6 +55,6 @@ The boundaries are drawn in [`architecture.md`](architecture.md#trust-boundaries
 
 - **A compromised plugin repository** that publishes a malicious release under a new tag. The pin review is the control: a person reads the diff of the catalog, but not the plugin's code. Each plugin's own repository carries its own checks.
 - **Two accounts** are enough to merge any change. The organization requires two-factor authentication, and the ruleset requires signed commits, but a compromise of both owners defeats the review control.
-- **The `plugin` lane installs Claude Code with its install script**, because the script fetches the native binary. It holds read-only permissions and no secrets, and the package is pinned by integrity hash. This is recorded as an accepted risk in [`SECURITY.md`](../SECURITY.md).
+- **The `plugin` lane runs the Claude Code binary it installs**, to validate the catalog and install the plugins. The install script does not run (`--ignore-scripts`), the binary comes from a platform package pinned by integrity hash, and the job holds read-only permissions and no secrets. See [`SECURITY.md`](../SECURITY.md#packages-installed-in-ci).
 - **Organization secrets reach every workflow in this repository**, not only the job that names them. The release App secrets and the Gitleaks license are organization secrets shared with selected repositories, so a malicious change to a workflow could read them. Required review of every workflow change is the control, and `SECURITY.md` records it. The Cloudflare and janitor secrets are not in this group: they are secrets of environments limited to `main`, which a job on another branch cannot enter.
 - **GitHub and Cloudflare** are trusted. An outage or compromise of either is outside what this project can prevent.
