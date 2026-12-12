@@ -28,6 +28,7 @@ The product is `.claude-plugin/marketplace.json`. `bin/*.mjs` entry scripts only
 - Every tracked `.md` file needs a `pages` or `exclude` entry in `docs.config.mjs`.
 - `design/source/` is vendored from m3l-design. Never hand-edit it.
 - Work through a pull request from a `feat/`, `fix/`, `ci/`, `chore/` or `docs/` branch. Commits are signed and signed off (`git commit -s`).
+- The `m3l-*` plugins from the `monte3l` marketplace stay out of `.claude/settings.json`: each contributor who wants one runs `claude plugin install <name>@monte3l --scope local`, which enables it in the uncommitted `.claude/settings.local.json` for that clone only.
 
 Path-scoped rules load when you read or edit a matching file:
 
