@@ -54,3 +54,4 @@ This repository publishes no releases. The catalog is the product: every change 
 - Moved `m3l-mentor` to `m3l-mentor--v2.2.0`.
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.7.0`.
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.8.1`.
+- The `plugin` lane of `verify` installs Claude Code with `--ignore-scripts` and runs the native binary from its platform package, so no lane runs a package's install script. `SECURITY.md` no longer lists that lane as an accepted risk.

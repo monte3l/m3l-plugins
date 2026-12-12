@@ -134,10 +134,9 @@ To compare this inventory with what is set, list names and dates with `gh api or
 
 Revoke it at the source first (the Cloudflare token, the App's private key, the license), then replace it, update the GitHub secret and re-run the workflow that uses it. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
 
-## Accepted risk
+## Packages installed in CI
 
-> [!NOTE]
-> Accepted risk: the `plugin` lane of `verify.yml` installs `@anthropic-ai/claude-code` from `tools/ci/` **with** its install script, because the script fetches the native binary. The lockfile pins the package by integrity hash, Dependabot proposes bumps after a one-day cooldown, and the job holds read-only permissions and no secrets. The same lane installs the listed plugins into a throwaway profile, which clones each pinned commit.
+The `plugin` lane of `verify.yml` installs `@anthropic-ai/claude-code` from `tools/ci/` with `--ignore-scripts`, so its install script does not run. That script only copies the native binary out of the platform package, which npm already fetched from the same lockfile, so the lane puts that package's directory on `PATH` and runs the binary from there. The lockfile pins both packages by integrity hash, Dependabot proposes bumps after a one-day cooldown, and the job holds read-only permissions and no secrets. The same lane installs the listed plugins into a throwaway profile, which clones each pinned commit.
 
 ## Accepted OpenSSF Scorecard findings
 
@@ -148,6 +147,6 @@ Background, not policy: this explains the Scorecard results for anyone who looks
 | Branch-Protection | 8 | The top tier asks for two approvals. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Every other protection is on: a code-owner approval, approval of the last push, stale-review dismissal, an up-to-date branch, required checks, signed commits, and no force-push or deletion |
 | Maintained | 0 | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-10-20, so it resolves itself in January 2027 |
 
-The `lint` and `property` lanes of `verify.yml` also install packages (`eslint` and `fast-check`, with their dependencies). Both install with `--ignore-scripts` from a committed lockfile, hold read-only permissions and no secrets, and are Dependabot-tracked with a one-week cooldown. The scripts in `bin/` still use only the Node standard library.
+The `lint` and `property` lanes of `verify.yml` also install packages (`eslint` and `fast-check`, with their dependencies). Both also install with `--ignore-scripts` from a committed lockfile, hold read-only permissions and no secrets, and are Dependabot-tracked with a one-week cooldown. The scripts in `bin/` still use only the Node standard library.
 
 The OpenSSF Best Practices badge is tracked at [project 15760](https://www.bestpractices.dev/projects/15760). It holds Passing, and the project is working toward Silver and Baseline 3. Gold stays out of reach for the two reasons in [`GOVERNANCE.md`](GOVERNANCE.md#gold-level-criteria-this-project-does-not-meet).

@@ -17,10 +17,10 @@ name: Verify
 #
 # Three lanes install packages, each from its own directory whose committed
 # lockfile pins them by integrity hash: `plugin` (tools/ci/, Claude
-# Code, whose install script runs because it fetches the native binary), `lint`
-# (tools/dev/) and `property` (tests/property/), both with
-# --ignore-scripts. Every lane holds read-only permissions and no secrets. The
-# listed plugins are public, so cloning them needs no token.
+# Code, run straight from its platform package), `lint` (tools/dev/) and
+# `property` (tests/property/). All three install with --ignore-scripts, so no
+# package's install script runs. Every lane holds read-only permissions and no
+# secrets. The listed plugins are public, so cloning them needs no token.
 on:
   push:
     branches: [main]
@@ -139,9 +139,21 @@ jobs:
         with:
           node-version-file: .node-version
 
-      - run: npm ci --prefix tools/ci
+      # --ignore-scripts skips Claude Code's postinstall. That script only
+      # copies the native binary from the platform package over a placeholder,
+      # so node_modules/.bin/claude would print an error and exit 1. The
+      # platform package comes from the same lockfile, pinned by integrity
+      # hash, so the next step puts its directory on PATH instead. It fails if
+      # the binary is not there. Tried on 2.1.337 (tracker: M3L-105).
+      - run: npm ci --ignore-scripts --prefix tools/ci
 
-      - run: echo "$PWD/tools/ci/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Put the native binary on PATH
+        run: |
+          dir="$PWD/tools/ci/node_modules/@anthropic-ai/claude-code-$(node -p 'process.platform + "-" + process.arch')"
+          test -x "$dir/claude"
+          echo "$dir" >> "$GITHUB_PATH"
+
+      - run: claude --version
 
       # Strict: any warning or error fails this step. It used to accept one
       # warning, for the name m3l-claude-mentor, which contained "claude".
