@@ -106,6 +106,10 @@ A change that breaks one of these fails a required check. There is no separate s
 - A change to `.claude-plugin/`, `bin/`, `tests/` or `.github/` changes what CI trusts, so say in the description what it affects.
 - Docs that describe the change are updated in the same pull request.
 
+## Decision records
+
+Decision records are kept in the owners' private Confluence space, not in this repository. The owners edit them there directly, without a pull request, and the page history records each change. A pull request that a decision shapes says so in its description.
+
 ## Code review
 
 Every pull request needs one approval from a code owner other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. What a reviewer checks:
