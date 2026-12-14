@@ -25,25 +25,14 @@ paths:
 
 ## Tests under the sandbox
 
-Claude Code runs commands in the organization's sandbox, so a test that works in a plain shell
-can fail there. Three rules keep them working (tracker: M3L-168):
-
-- A test fixture that makes a git commit passes `-c commit.gpgsign=false`. The sandbox cannot
-  reach `~/.gnupg`, so a global `commit.gpgsign` fails the commit.
-- A script or test makes temporary files with a template under `$TMPDIR`
-  (`mktemp -d "${TMPDIR:-/tmp}/name.XXXXXX"`). On macOS a `mktemp` with no template writes under
-  `/var/folders`, which the sandbox refuses.
-- Node's built-in `fetch` ignores the proxy and fails with `ENOTFOUND`. Set
-  `NODE_USE_ENV_PROXY=1` on the one command that needs the network, never globally, because a
-  test's stub server on `127.0.0.1` would then go through the proxy.
-
-How this repository meets them today:
+The three sandbox rules are in `.claude/rules/sandbox-tests.md`, which the template sync keeps
+the same in every monte3l repository (tracker: M3L-168). How this repository meets them today:
 
 | Rule | Here |
 | --- | --- |
 | No signing in a fixture commit | No test makes a commit. `tests/harness-guard-bash.test.mjs` runs `git init` in a temporary folder and never commits; `tests/harness-signoff.test.mjs` passes commit commands to a hook as text |
 | Temporary files under `$TMPDIR` | Tests use `mkdtempSync(join(tmpdir(), "name-"))`, and `os.tmpdir()` reads `$TMPDIR`. No script that a test runs calls `mktemp`. `bin/smoke-install.sh` calls a bare `mktemp -d`, but no test runs it |
-| `NODE_USE_ENV_PROXY=1` only where needed | The unit tests stay offline. `node bin/check-catalog.mjs` fetches each plugin's `plugin.json` with `fetch`, so in the sandbox run it as `NODE_USE_ENV_PROXY=1 node bin/check-catalog.mjs`. On Linux that `fetch` fails with `EAI_AGAIN` as well as `ENOTFOUND` |
+| Proxy variable only where needed | The unit tests stay offline. `node bin/check-catalog.mjs` fetches each plugin's `plugin.json` with `fetch`, so in the sandbox run it with the proxy variable from `sandbox-tests.md` set on that one command |
 
 ## General
 

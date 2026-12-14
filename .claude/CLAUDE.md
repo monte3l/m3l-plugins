@@ -35,5 +35,5 @@ Path-scoped rules load when you read or edit a matching file:
 | Rule | Loads for | Covers |
 | --- | --- | --- |
 | `.claude/rules/catalog.md` | `.claude-plugin/**`, `bin/**`, `README.md` | `version`, pins, sources, plugin names, how pins change, `bin/` imports |
-| `.claude/rules/tests.md` | `tests/**` | Offline unit tests, the 80% coverage gate, property-test counterexamples, the three sandbox rules |
+| `.claude/rules/tests.md` | `tests/**` | Offline unit tests, the 80% coverage gate, property-test counterexamples, how this repo meets the sandbox rules |
 | `.claude/rules/harness.md` | `.claude/**` | The file-by-file table of hooks, agents and skills installed by `/customize` |
