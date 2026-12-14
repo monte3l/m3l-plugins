@@ -40,7 +40,7 @@ surfacing at merge time instead of now, when it's cheaper to resolve.
 node --test "tests/*.test.mjs"
 node bin/check-catalog.mjs
 claude plugin validate --strict .
-node design/source/docs-kit/build.mjs --check
+node bin/check.mjs
 ```
 
 Together with `shellcheck bin/*.sh` and `bin/smoke-install.sh`, these

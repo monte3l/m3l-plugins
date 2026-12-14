@@ -50,7 +50,7 @@ This project is one repository. It holds no plugin code.
 | [`monte3l/m3l-groundwork`](https://github.com/monte3l/m3l-groundwork) | Bootstrapper and the `m3l-groundwork-customize` plugin. Its `environments.yml` planner is also checked out here at a pinned commit | The plugin, as a pin in the catalog |
 | [`monte3l/m3l-prompt-optimizer`](https://github.com/monte3l/m3l-prompt-optimizer) | The `m3l-prompt-optimizer` plugin | As a pin in the catalog |
 | [`monte3l/m3l-output-governor`](https://github.com/monte3l/m3l-output-governor) | The `m3l-output-governor` plugin | As a pin in the catalog |
-| [`monte3l/m3l-design`](https://github.com/monte3l/m3l-design) | The design system | As a verbatim vendored copy under `design/`, used for the docs site only |
+| [`monte3l/m3l-design`](https://github.com/monte3l/m3l-design) | The design system | As a verbatim vendored copy under `design/`, kept for its Markdown rules and checked by `node bin/check.mjs` |
 | [`monte3l/.github`](https://github.com/monte3l/.github) | Organization defaults, including the code of conduct and the repository baseline script | No. Its script only checks this repository's settings |
 
 Each plugin is a separate product with its own repository, maintainers' checks and security policy. A vulnerability in one belongs in that repository.

@@ -79,7 +79,7 @@ tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .
 | --- | --- | --- | --- |
 | Unit tests with the coverage gate | `ubuntu-latest`, on the Node major in `.node-version` | Every pull request and every push to `main` | The `Checks` job. A failure names the test, and a missed gate prints the coverage table |
 | Property tests | `ubuntu-latest`, same Node | Every pull request and push | The `Property tests` job. A failure prints the seed and the shrunk counterexample |
-| Unit tests, property tests and the docs kit on the Maintenance lines | `ubuntu-latest`, on Node 24 (`lts/-1`) and Node 22 (`lts/-2`) | Every pull request and push | The `Verify (Node 24, previous LTS)` and `Verify (Node 22, Maintenance LTS)` jobs. They run the newest release of each line |
+| Unit tests, property tests and the docs check on the Maintenance lines | `ubuntu-latest`, on Node 24 (`lts/-1`) and Node 22 (`lts/-2`) | Every pull request and push | The `Verify (Node 24, previous LTS)` and `Verify (Node 22, Maintenance LTS)` jobs. They run the newest release of each line |
 | Lint | `ubuntu-latest`, same Node | Every pull request and push | The `Lint` job lists each ESLint finding with its file and line |
 | Catalog and smoke install | `ubuntu-latest`, with the network | Every pull request and push | The `Catalog` and `Plugin` jobs |
 
@@ -95,7 +95,7 @@ The first four also run on your machine with the commands above. Locally, the te
 | Formatting | `.editorconfig` | Review |
 | Licenses | An SPDX declaration for every file (`REUSE.toml` or a header) | `reuse.yml` |
 | Commit messages | Conventional Commits, signed off and signed | The `Commit lint` and `DCO sign-off` jobs, and the `main` ruleset |
-| Markdown | The m3l-design rules: bold, never italics or underlines, an alert matched to severity and never more than two in a row, tables for tabular data | Review, and the docs kit's `--check` |
+| Markdown | The m3l-design rules: bold, never italics or underlines, an alert matched to severity and never more than two in a row, tables for tabular data | Review, and `node bin/check.mjs` |
 
 A change that breaks one of these fails a required check. There is no separate style review: the tooling is the standard.
 
