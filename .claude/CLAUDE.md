@@ -6,7 +6,7 @@ This file sits in `.claude/`, not the repo root: a root `CLAUDE.md` makes `claud
 
 ## Layout
 
-The product is `.claude-plugin/marketplace.json`. `bin/*.mjs` entry scripts only parse arguments and print; the logic is in `bin/lib/` (`catalog.mjs`, `dispatch.mjs`, `signed-range.mjs`). `check-catalog`, `bump-pins` and `smoke-install.sh` read the network and fail closed; the unit tests do not. Full picture: `docs/architecture.md`.
+The product is `.claude-plugin/marketplace.json`. `bin/*.mjs` entry scripts only parse arguments and print; the logic is in `bin/lib/` (`catalog.mjs`, `dispatch.mjs`, `signed-range.mjs`). The exception is `bin/doc-parity.mjs`, which keeps its own logic because the docs kit imports it as a parity module. `check-catalog`, `bump-pins` and `smoke-install.sh` read the network and fail closed; the unit tests do not. Full picture: `docs/architecture.md`.
 
 ## Commands
 
@@ -20,6 +20,7 @@ The product is `.claude-plugin/marketplace.json`. `bin/*.mjs` entry scripts only
 | `node --test "tests/*.test.mjs"` | Unit tests for `bin/`. Offline. The coverage gate and test rules are in `.claude/rules/tests.md` |
 | `node --test "tests/property/*.property.test.js"` | fast-check property tests of the parsers. Needs `npm ci --ignore-scripts --prefix tests/property` |
 | `tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .` | ESLint over `bin/`, `tests/`, the hooks and `docs.config.mjs`. Needs `npm ci --ignore-scripts --prefix tools/dev` |
+| `node bin/doc-parity.mjs` | The README plugin table and `docs/architecture.md` against the catalog, `bin/` and the workflows. Offline. The docs site gate runs it too |
 | `bin/smoke-install.sh` | Installs every plugin into a throwaway `HOME` |
 | `node design/source/docs-kit/build.mjs --check` | Docs site gate |
 
@@ -36,4 +37,6 @@ Path-scoped rules load when you read or edit a matching file:
 | --- | --- | --- |
 | `.claude/rules/catalog.md` | `.claude-plugin/**`, `bin/**`, `README.md` | `version`, pins, sources, plugin names, how pins change, `bin/` imports |
 | `.claude/rules/tests.md` | `tests/**` | Offline unit tests, the 80% coverage gate, property-test counterexamples, how this repo meets the sandbox rules |
-| `.claude/rules/harness.md` | `.claude/**` | The file-by-file table of hooks, agents and skills installed by `/customize` |
+| `.claude/rules/harness.md` | `.claude/**` | The file-by-file table of hooks, agents and skills |
+
+`.claude/rules/sandbox-tests.md` has no `paths`, so it loads in every session. It is synced from `monte3l/.github`: change it there, never here.
