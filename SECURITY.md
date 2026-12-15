@@ -59,7 +59,7 @@ This is the policy for two kinds of automated finding: software composition anal
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
 | CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
 | Gitleaks and GitHub secret scanning with push protection | Every push and pull request, and weekly in full | Fails the PR, or blocks the push |
-| Dependabot alerts and updates (`dependabot.yml`) | Weekly, for GitHub Actions and the four npm tool directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
+| Dependabot alerts and updates (`dependabot.yml`) | Weekly, for GitHub Actions and the three npm tool directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the PR |
 
 ### Remediation thresholds
@@ -77,7 +77,7 @@ This repository publishes no releases, so there is no release to hold back. The 
 ### Process
 
 1. **Identify.** The checks above, plus Dependabot and GitHub security advisories.
-2. **Prioritize.** Severity first, then whether the code ships. Nothing in this repository ships to users except the catalog. The four npm tool directories run in CI only, so a finding there affects contributors and CI, not people who install a plugin.
+2. **Prioritize.** Severity first, then whether the code ships. Nothing in this repository ships to users except the catalog. The three npm tool directories run in CI only, so a finding there affects contributors and CI, not people who install a plugin.
 3. **Remediate.** Update, replace or remove the dependency. A finding in a tool directory is fixed by moving its pinned version.
 4. **Accept, only when nothing else works.** A finding that does not affect the project and has no patched version is dismissed in GitHub with its reason, and a vulnerability judged not exploitable is recorded under the next heading.
 
@@ -103,7 +103,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 | --- | --- | --- | --- | --- |
 | `RELEASE_APP_CLIENT_ID`, `RELEASE_APP_PRIVATE_KEY` | Client ID and private key of the `monte3l-release` GitHub App | Secrets of the `release` environment, which deploys from `main` only | `pins.yml`, `bump` job, to open a pin pull request. The job runs in the `release` environment | The token it mints is limited to this repository with `contents: write` and `pull-requests: write`, and lasts an hour. The App is installed in every organization repository. The private key has no expiry date in GitHub and is rotated by hand every year |
 | `JANITOR_APP_CLIENT_ID`, `JANITOR_APP_PRIVATE_KEY` | Client ID and private key of the `monte3l-env-janitor` GitHub App | Secrets of the `env-janitor` environment, which deploys from `main` only | `environments.yml`, the weekly cleanup | The token it mints is limited to this repository: `administration: write`, `deployments: write`, `environments: read`, never repository secrets. The private key has no expiry date in GitHub and is rotated by hand every year |
-| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | A Cloudflare API token and the account id | Secrets of the `docs-cloudflare` environment, which deploys from `main` only | `docs.yml`, `deploy` job, which runs in the `docs-cloudflare` environment restricted to `main` | The token is limited to Workers Scripts and Routes on the `monte3l.com` zone, with an expiry of at most one year |
+| `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | A Cloudflare API token and the account id | Secrets of the `docs-cloudflare` environment, limited to `main` | Nothing. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298). They are deleted with the environment | The token is limited to Workers Scripts and Routes on the `monte3l.com` zone, with an expiry of at most one year |
 | `GITLEAKS_LICENSE` | The license key the Gitleaks action needs for an organization-owned repository | Organization secret, visible to selected repositories | `gitleaks.yml` | It licenses a scanner and authenticates to nothing else. Annual renewal |
 | `GITHUB_TOKEN` | GitHub's automatic per-run token | Created for each run | Every workflow | Each job sets its own `permissions:` block, and the repository default is read-only |
 
@@ -113,7 +113,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 - Secret scanning and push protection are on, and Gitleaks scans every push and pull request and runs weekly in full (`.gitleaks.toml`).
 
 > [!NOTE]
-> The Cloudflare, janitor and release App secrets are secrets of the `docs-cloudflare`, `env-janitor` and `release` environments, each limited to `main`, so only a job running on `main` in that environment can read them. No organization secret of those names is shared with this repository. `GITLEAKS_LICENSE` is the one **organization** secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. For it the controls are the required review of every workflow change and the rule that it is named only in the workflow that needs it.
+> The janitor and release App secrets are secrets of the `env-janitor` and `release` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. `GITLEAKS_LICENSE` is the one **organization** secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. For it the controls are the required review of every workflow change and the rule that it is named only in the workflow that needs it.
 
 ### Accessing
 
@@ -123,8 +123,8 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 ### Rotating
 
 1. **At once** when a secret is exposed or suspected to be, or when someone with access to it leaves or loses a device that held a key.
-2. **A credential that can expire is issued with an expiry of at most one year.** That is the Cloudflare token.
-3. **A credential that cannot expire is replaced at least once a year.** That is the two GitHub App private keys: generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one, delete the old key, then run the workflow that uses it to prove the new one works. The Cloudflare token is replaced the same way with `set CLOUDFLARE_API_TOKEN`. The keys and the token were last rotated on 2026-12-01 and are next due on 2027-12-01.
+2. **A credential that can expire is issued with an expiry of at most one year.** None is in use. The unused Cloudflare token is deleted, not renewed.
+3. **A credential that cannot expire is replaced at least once a year.** That is the two GitHub App private keys: generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one, delete the old key, then run the workflow that uses it to prove the new one works. The keys were last rotated on 2026-12-01 and are next due on 2027-12-01.
 4. **`GITLEAKS_LICENSE`** is replaced when the license renews, or on exposure.
 5. A rotation is recorded in the PR or issue that makes it, never with the value.
 
@@ -132,7 +132,7 @@ To compare this inventory with what is set, list names and dates with `gh api or
 
 ### If one is exposed
 
-Revoke it at the source first (the Cloudflare token, the App's private key, the license), then replace it, update the GitHub secret and re-run the workflow that uses it. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
+Revoke it at the source first (the App's private key, the license, or the unused Cloudflare token), then replace it, update the GitHub secret and re-run the workflow that uses it. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
 
 ## Packages installed in CI
 

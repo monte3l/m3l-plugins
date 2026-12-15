@@ -76,7 +76,7 @@ only reports their results, so read the failing lane, not `verify`:
 
 | Lane | Reproduce locally |
 | --- | --- |
-| `Checks` | `git ls-files -z '*.json' \| xargs -0 -n1 jq empty`, `shellcheck bin/*.sh`, `node --test "tests/*.test.mjs"`, `node design/source/docs-kit/build.mjs --check` (the failing `run:` line in the log names which) |
+| `Checks` | `git ls-files -z '*.json' \| xargs -0 -n1 jq empty`, `shellcheck bin/*.sh`, `node --test "tests/*.test.mjs"`, `node bin/check.mjs` (the failing `run:` line in the log names which) |
 | `Catalog` | `node bin/check-catalog.mjs` (needs network) |
 | `Plugin` | `claude plugin validate --strict .`, then `bin/smoke-install.sh` |
 | `DCO sign-off` | `git log --format=%B -1 <sha> \| git interpret-trailers --parse --no-divider`; fix with `git commit --amend -s --no-edit` |

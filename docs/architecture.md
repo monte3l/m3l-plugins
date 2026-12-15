@@ -1,6 +1,6 @@
 # Architecture
 
-`m3l-plugins` is a catalog, not a program. Its one product is `.claude-plugin/marketplace.json`: a list of plugins, each pinned to a release tag and the commit that tag resolves to. Everything else here exists to keep those pins true and to publish a docs site.
+`m3l-plugins` is a catalog, not a program. Its one product is `.claude-plugin/marketplace.json`: a list of plugins, each pinned to a release tag and the commit that tag resolves to. Everything else here exists to keep those pins true.
 
 ## The catalog
 
@@ -23,7 +23,8 @@ Claude Code reads the catalog, then clones the pinned commit of the plugin. A pu
 | `bump-pins.mjs` | `--check` reports a pin older than the newest release tag. `--apply` rewrites `ref`, `sha` and `description` | Yes: `git ls-remote` |
 | `bump-for-release.mjs` | Run by the `Pins` workflow for one `release-published` dispatch. Checks the repository is listed, bumps only its pins and adds the CHANGELOG line | Through `bump-pins.mjs` |
 | `smoke-install.sh` | Adds the catalog to a throwaway `HOME` and installs every plugin from it | Yes: clones each pinned commit |
-| `doc-parity.mjs` | Fails when the README plugin table or this document disagrees with the catalog, `bin/`, the workflows or `verify.yml`. The docs kit runs it through `verify` | No |
+| `doc-parity.mjs` | Fails when the README plugin table or this document disagrees with the catalog, `bin/`, the workflows or `verify.yml`. `check.mjs` runs it | No |
+| `check.mjs` | The documentation check: runs `doc-parity.mjs`, checks the Markdown's relative links, anchors, emphasis, fences and alerts, and checks the design copy against `design/SHA256SUMS`. `verify` runs it | No |
 
 The logic lives in `bin/lib/`. The entry scripts only read arguments and print.
 
@@ -32,6 +33,8 @@ The logic lives in `bin/lib/`. The entry scripts only read arguments and print.
 | `lib/catalog.mjs` | Reading the catalog, parsing `git ls-remote`, matching release tags, the offline entry rules, `checkCatalog`, `parseBumpArgs` and `fetchManifest` |
 | `lib/dispatch.mjs` | Validating a `release-published` payload, diffing two catalogs into bumps and writing the CHANGELOG line |
 | `lib/signed-range.mjs` | The git-signature helpers used by the push guard in `.claude/hooks/` |
+| `lib/parity.mjs` | The table, section and set helpers `doc-parity.mjs` compares with |
+| `lib/markdown-checks.mjs` | The Markdown and design-copy checks `check.mjs` runs |
 
 Every network or parse failure throws, so a caller fails closed. Nothing in `bin/` imports a package: the scripts use only the Node standard library.
 
@@ -70,17 +73,15 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 | `labeler.yml` | pull request | `pull-requests: write`, labels only | None |
 | `scorecard.yml` | push to `main`, weekly, manual | `security-events: write`, `id-token: write` | None |
 | `pins.yml` | daily, `release-published`, manual | `issues: write` in `check`. `bump` mints a repository-scoped App token with `contents: write` and `pull-requests: write` | `RELEASE_APP_*` |
-| `docs.yml` | push to `main`, manual | Deploys the site to Cloudflare | `CLOUDFLARE_*`, secrets of the `docs-cloudflare` environment, restricted to `main` |
-| `docs-live.yml` | daily | Nothing. A failure shows as a failed run | None |
 | `dependabot-automerge.yml` | pull request from Dependabot | Nothing itself. The shared `monte3l/.github` workflow it calls mints an App token that approves a patch or minor update and turns on auto-merge, or labels a major `major-update` | `DEPENDABOT_APP_*` (organization Dependabot secrets) |
 | `environments.yml` | weekly, manual | Mints an App token that deletes stale GitHub environments | `JANITOR_APP_*`, secrets of the `env-janitor` environment, restricted to `main` |
 | `failure-notice.yml` | a run of any other workflow on `main` that fails or times out | Nothing. Posts one line to Slack | `SLACK_ALERTS_WEBHOOK_URL`, secret of the `slack-alerts` environment, restricted to `main` |
 
 The `verify` workflow is the one required lane aggregate. Its jobs are `checks`, `lint`, `property`, `catalog`, `plugin`, `node-lts-1`, `node-lts-2` and `dco`, and the final `verify` job passes only when every one of them reports `success`.
 
-## The docs site
+## The docs
 
-`design/` is a verbatim copy of an `m3l-design` release, never hand-edited. `docs.config.mjs` lists the Markdown pages, and `design/source/docs-kit/build.mjs` builds them into a static site. `verify` runs the kit's `--check`. `docs.yml` deploys the result to Cloudflare Workers Static Assets at `https://plugins.monte3l.com`, then fetches every page from the live site and requires it to equal what was built.
+The docs are the Markdown files in this repository, which GitHub renders. No site is built or published. `design/` is a verbatim copy of an `m3l-design` release, never hand-edited, and `node bin/check.mjs` fails when it no longer matches `design/SHA256SUMS`.
 
 ## The harness
 

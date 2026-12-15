@@ -3,9 +3,7 @@ node_modules/
 .env.*
 .DS_Store
 tmp/
-_site/
 tools/ci/node_modules/
-tools/deploy/node_modules/
 
 .groundwork/*
 !.groundwork/adoption-report.md

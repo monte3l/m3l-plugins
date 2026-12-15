@@ -10,18 +10,18 @@
 // `check-catalog.mjs` already fails when a catalog entry has no README row. This
 // closes the other direction: a README row for a plugin that is no longer listed.
 //
-// The docs kit runs this as a parity module (docs.config.mjs `parity`), and
-// `verify` runs the kit's `--check`. Standalone: `node bin/doc-parity.mjs`
-// prints ok or the drift and exits 1. It reads files only: no network. A file it
-// cannot read or parse is reported as a message and not thrown, because a throw
-// would crash the docs gate with a stack trace and an exit code that reads as drift.
+// `node bin/check.mjs` runs this as a parity module (its `PARITY` list), and
+// `verify` runs that check. Standalone: `node bin/doc-parity.mjs` prints ok or
+// the drift and exits 1. It reads files only: no network. A file it cannot read
+// or parse is reported as a message and not thrown, because a throw would crash
+// the docs check with a stack trace and an exit code that reads as drift.
 //
 // Only the files a person writes are compared: `*.mjs` and `*.sh` directly in
 // `bin/`, `*.mjs` in `bin/lib/`, and `*.yml` or `*.yaml` in `.github/workflows/`.
 // An editor backup or `.DS_Store` is not a script, and a script in another
 // subdirectory of `bin/` is not compared.
 //
-// Limits it inherits from the kit's table helper: a cell is cut at every `|`, and
+// Limits it inherits from the table helper in `bin/lib/parity.mjs`: a cell is cut at every `|`, and
 // only the first table under a heading is read.
 import { existsSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -33,7 +33,7 @@ import {
   codeSpans,
   section,
   tableColumn,
-} from "../design/source/docs-kit/lib/parity.mjs";
+} from "./lib/parity.mjs";
 
 const read = (root, path) => readFileSync(join(root, path), "utf8");
 
