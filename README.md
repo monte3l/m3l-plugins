@@ -99,7 +99,7 @@ Claude Code 2.1.292 or later for the one-step `claude plugin install <plugin> --
 | `tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .` | Lints the JavaScript. Install first with `npm ci --ignore-scripts --prefix tools/dev`. |
 | `bin/smoke-install.sh` | Adds the catalog to a throwaway profile and installs every plugin. |
 
-To list a plugin, open a pull request that adds its entry and a row in the table above. The entry needs a `tagPattern` under `metadata.m3l`, a `homepage` on `monte3l.com`, and a `description` identical to the plugin's `plugin.json`.
+To list a plugin, open a pull request that adds its entry and a row in the table above. The entry needs a `tagPattern` under `metadata.m3l`, a public `homepage` such as its GitHub repository, and a `description` identical to the plugin's `plugin.json`.
 
 ## Project
 

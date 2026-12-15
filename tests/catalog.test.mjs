@@ -12,6 +12,7 @@ import {
   fetchManifest,
   manifestPath,
   matchReleaseTags,
+  isPublicHomepage,
   parseBumpArgs,
   parseLsRemote,
   readCatalog,
@@ -40,11 +41,34 @@ test("entryProblems names each broken rule", () => {
     [entry({}, { sha: "ABC" }), /40 lowercase hex/],
     [entry({}, { sha: "A".repeat(40) }), /40 lowercase hex/],
     [entry({}, { ref: "" }), /ref .* is required/],
-    [entry({ homepage: "https://example.com" }), /homepage must be/],
+    [entry({ homepage: "http://example.com" }), /homepage must be/],
+    [entry({ homepage: undefined }), /homepage must be/],
     [entry({ name: "other" }), /no row in the README/],
   ];
   for (const [e, re] of cases) {
     assert.ok(entryProblems(e, README).some((m) => re.test(m)), String(re));
+  }
+});
+
+test("isPublicHomepage takes any public https URL and refuses the rest", () => {
+  for (const ok of [
+    "https://github.com/monte3l/m3l-plugins",
+    "https://demo.monte3l.com",
+    "https://example.com/docs/",
+  ]) {
+    assert.equal(isPublicHomepage(ok), true, ok);
+  }
+  for (const bad of [
+    "http://github.com/monte3l/demo",
+    "https://localhost/demo",
+    "https://user:pw@github.com/monte3l/demo",
+    "github.com/monte3l/demo",
+    "not a url",
+    "",
+    undefined,
+    42,
+  ]) {
+    assert.equal(isPublicHomepage(bad), false, String(bad));
   }
 });
 

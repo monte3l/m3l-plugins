@@ -82,6 +82,22 @@ export function cmpSemver(a, b) {
 }
 
 /**
+ * A homepage is any https URL whose host has a dot, such as the plugin's GitHub
+ * repository. Plain http, credentials in the URL and local names such as
+ * localhost are refused, because users follow this link from the plugin list.
+ */
+export function isPublicHomepage(value) {
+  if (typeof value !== "string") return false;
+  let url;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  return url.protocol === "https:" && url.hostname.includes(".") && !url.username && !url.password;
+}
+
+/**
  * The rules an entry must meet that need no network: returns one message per
  * broken rule, empty when the entry is fine.
  */
@@ -100,8 +116,8 @@ export function entryProblems(entry, readme) {
   if ("version" in entry) problems.push("must not set version; plugin.json owns it");
   if (!/^[0-9a-f]{40}$/.test(source.sha ?? "")) problems.push("sha must be 40 lowercase hex characters");
   if (!source.ref) problems.push("ref (a release tag) is required");
-  if (!/^https:\/\/[a-z0-9-]+\.monte3l\.com\/?$/.test(entry.homepage ?? "")) {
-    problems.push("homepage must be https://<name>.monte3l.com");
+  if (!isPublicHomepage(entry.homepage)) {
+    problems.push("homepage must be a public https:// URL, such as the plugin's GitHub repository");
   }
   if (!readme.includes(`| \`${entry.name}\` |`)) problems.push("no row in the README plugin table");
   return problems;

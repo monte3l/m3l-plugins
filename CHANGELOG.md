@@ -4,6 +4,7 @@ This repository publishes no releases. The catalog is the product: every change 
 
 ## Unreleased
 
+- The repository's homepage is its GitHub page, since the docs site is retired. A listed plugin's `homepage` may be any public `https://` URL, such as its GitHub repository, instead of a `monte3l.com` address; `bin/check-catalog.mjs` enforces the new rule (tracker: M3L-298).
 - The Cloudflare and janitor secrets moved from organization secrets into the `docs-cloudflare` and `env-janitor` environments, so only a job on `main` in that environment reads them. `SECURITY.md`, the assurance case and the architecture page describe it.
 - Catalog for the `monte3l` marketplace, listing `m3l-groundwork-customize` at `@monte3l/groundwork@1.0.5` and `m3l-prompt-optimizer` at `m3l-prompt-optimizer--v1.0.0`.
 - `bin/check-catalog.mjs`, `bin/bump-pins.mjs` and `bin/smoke-install.sh`.
