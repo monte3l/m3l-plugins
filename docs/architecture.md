@@ -85,7 +85,7 @@ The docs are the Markdown files in this repository, which GitHub renders. No sit
 
 ## The harness
 
-`.claude/` shapes Claude Code sessions in a checkout: deny rules, the signed-push guard, the secret-write guard, and the skills for the branch, commit, pull-request and close-out workflow. None of it runs in CI and none of it is shipped. It is documented in [`.claude/CLAUDE.md`](../.claude/CLAUDE.md).
+`.claude/` shapes Claude Code sessions in a checkout: deny rules, the signed-push guard, the secret-write guard, and the skills for the branch, commit, pull-request and close-out workflow. None of it runs in CI and none of it is shipped. [`.claude/rules/harness.md`](../.claude/rules/harness.md) describes each file.
 
 ## Trust boundaries
 
