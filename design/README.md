@@ -6,8 +6,8 @@ repository publishes no docs site: it keeps the copy for the Markdown rules
 below, and `node bin/check.mjs` checks the copy against `SHA256SUMS`.
 
 - **Source:** [github.com/monte3l/m3l-design](https://github.com/monte3l/m3l-design)
-- **Version copied:** `v1.7.0`
-- **Last re-synced:** 2026-12-08
+- **Version copied:** `v1.8.0`
+- **Last re-synced:** 2026-12-16
 - **Date adopted:** 2026-10-20
 - **Tier:** vendored.
 
