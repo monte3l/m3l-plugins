@@ -5,7 +5,7 @@ paths:
 
 # Harness files (`.claude/**`)
 
-> Loads when you read or edit anything under `.claude/`. `.claude/CLAUDE.md` keeps the overview.
+> Loads when you read or edit anything under `.claude/`. The file-by-file table is only here: `.claude/CLAUDE.md` does not repeat it.
 
 Installed by `/customize`, and some files are refreshed by the template sync from `monte3l/.github`. None of it runs in CI; it only shapes Claude Code sessions in this checkout.
 
