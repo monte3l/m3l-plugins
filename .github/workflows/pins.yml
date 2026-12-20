@@ -24,14 +24,21 @@ on:
 
 permissions: {}
 
-concurrency:
-  group: pins
-  cancel-in-progress: false
-
+# Each job has its own concurrency group, never one for the whole workflow.
+# The `bump` job waits for a reviewer of the `release` environment, and a
+# waiting job holds its group until someone approves or cancels it. With one
+# shared group, a single unapproved run queued every later run behind it, and
+# GitHub cancels a queued run as soon as a newer one queues, so from
+# 2026-12-16 every dispatch and every daily check was cancelled and no pin
+# moved and no issue was opened (tracker: M3L-378). Now a waiting bump holds
+# only the bumps of its own repository, and the daily check always runs.
 jobs:
   check:
     name: Stale pins
     if: github.event_name != 'repository_dispatch'
+    concurrency:
+      group: pins-check
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -86,6 +93,13 @@ jobs:
   bump:
     name: Pin pull request
     if: github.event_name == 'repository_dispatch'
+    # One group per released repository. A newer release of the same
+    # repository replaces a queued one, which is right: the bump always moves
+    # to the newest tag. The payload value is only a group name here, and
+    # bump-for-release.mjs still refuses a repository the catalog does not list.
+    concurrency:
+      group: pins-bump-${{ github.event.client_payload.repository }}
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The release App's keys are secrets of this repository's `release` environment,
