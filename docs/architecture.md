@@ -44,7 +44,8 @@ Every network or parse failure throws, so a caller fails closed. Nothing in `bin
  plugin repo release workflow
         |  repository_dispatch: release-published { repository }
         v
- pins.yml / bump  ---- mint a token for this repository only (monte3l-release App)
+ pins.yml / bump  ---- waits until an owner approves the `release` environment
+        |         ---- mint a token for this repository only (monte3l-release App)
         |  bump-for-release.mjs
         |    1. is the repository listed?            (validateDispatch)
         |    2. git ls-remote -> newest tag and sha   (the payload names only the repository)
@@ -57,6 +58,8 @@ Every network or parse failure throws, so a caller fails closed. Nothing in `bin
 ```
 
 A forged dispatch can at worst open a pull request for a release that really exists, because the new `ref` and `sha` come from `git ls-remote`, never from the payload. A person still reviews and merges. Once a day, `pins.yml / check` runs `bump-pins.mjs --check` and opens or updates one issue when a pin is stale.
+
+The `release` environment has required reviewers, so each `bump` run waits until an owner approves it on the run's page. Each job has its own concurrency group: the daily check uses `pins-check`, and a bump uses `pins-bump-<owner/repo>` for the repository that released. A bump that nobody approves holds only its own repository's group, so it cannot stop the daily check or another repository's bump.
 
 ## Workflows
 

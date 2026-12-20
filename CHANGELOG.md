@@ -56,3 +56,5 @@ This repository publishes no releases. The catalog is the product: every change 
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.7.0`.
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.8.1`.
 - The `plugin` lane of `verify` installs Claude Code with `--ignore-scripts` and runs the native binary from its platform package, so no lane runs a package's install script. `SECURITY.md` no longer lists that lane as an accepted risk.
+- Each `Pins` job has its own concurrency group. A pin bump waiting for approval on the `release` environment held the one shared group, so from 2026-12-16 every later dispatch and every daily stale-pin check was cancelled, and the pin stayed at `@monte3l/groundwork@1.8.1` (tracker: M3L-378).
+- Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.10.0`.
