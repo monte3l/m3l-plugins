@@ -59,3 +59,4 @@ This repository publishes no releases. The catalog is the product: every change 
 - Each `Pins` job has its own concurrency group. A pin bump waiting for approval on the `release` environment held the one shared group, so from 2026-12-16 every later dispatch and every daily stale-pin check was cancelled, and the pin stayed at `@monte3l/groundwork@1.8.1` (tracker: M3L-378).
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.10.0`.
 - Every listed plugin's `homepage` is its GitHub repository, the same address as its `repository`, because the docs sites are retired (tracker: M3L-298). No pin moved.
+- Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.11.0`, and its description to match `plugin.json`.
