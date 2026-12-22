@@ -77,7 +77,7 @@ Entries never carry a `version`. The plugin's own `plugin.json` owns it, so a ne
 
 | Plugin | What it does | Source |
 | --- | --- | --- |
-| `m3l-groundwork-customize` | Adds the `/customize` skill, which tailors a project bootstrapped by `@monte3l/groundwork`. | [m3l-groundwork](https://github.com/monte3l/m3l-groundwork) |
+| `groundwork` | Adds the `/groundwork:customize` skill, which tailors a project set up by `@monte3l/groundwork`, and guard hooks that run only in such a project. | [m3l-groundwork](https://github.com/monte3l/m3l-groundwork) |
 | `m3l-prompt-optimizer` | Refines the prompts you type; a clear prompt passes through unchanged. | [m3l-prompt-optimizer](https://github.com/monte3l/m3l-prompt-optimizer) |
 | `m3l-output-governor` | Measures where Claude Code's output tokens go and which levers cut them. | [m3l-output-governor](https://github.com/monte3l/m3l-output-governor) |
 | `m3l-mentor` | Mentors one learner on Claude and Claude Code, adapting to their mastery level. | [m3l-mentor](https://github.com/monte3l/m3l-mentor) |
