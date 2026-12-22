@@ -60,3 +60,6 @@ This repository publishes no releases. The catalog is the product: every change 
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.10.0`.
 - Every listed plugin's `homepage` is its GitHub repository, the same address as its `repository`, because the docs sites are retired (tracker: M3L-298). No pin moved.
 - Moved `m3l-groundwork-customize` to `@monte3l/groundwork@1.11.0`, and its description to match `plugin.json`.
+- Moved `m3l-prompt-optimizer` to `m3l-prompt-optimizer--v1.2.0`.
+- Moved `m3l-output-governor` to `m3l-output-governor--v1.2.0`.
+- Moved `m3l-mentor` to `m3l-mentor--v2.3.0`.
