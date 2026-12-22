@@ -34,8 +34,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-prompt-optimizer.git",
-        "ref": "m3l-prompt-optimizer--v1.1.6",
-        "sha": "412c05db73042f0e6bab40f4f98183bc588f40b1"
+        "ref": "m3l-prompt-optimizer--v1.2.0",
+        "sha": "2ccf1bc0db0fd4a8ddbbd861b64e5c846c7fe4b3"
       },
       "metadata": {
         "m3l": {
@@ -52,8 +52,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-output-governor.git",
-        "ref": "m3l-output-governor--v1.1.0",
-        "sha": "61fb24bbdfa1fe59ddcc1b87c187499823d92266"
+        "ref": "m3l-output-governor--v1.2.0",
+        "sha": "3b264b83a65950c1ea12b94842b63be662caed5d"
       },
       "metadata": {
         "m3l": {
@@ -70,8 +70,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-mentor.git",
-        "ref": "m3l-mentor--v2.2.0",
-        "sha": "63085531e8c9a8c90b1ace491daf01b0fbebdfd7"
+        "ref": "m3l-mentor--v2.3.0",
+        "sha": "cd2dada20f8d4cf6ac938f4301a5ba7634da0cef"
       },
       "metadata": {
         "m3l": {
