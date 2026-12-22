@@ -47,7 +47,7 @@ This project is one repository. It holds no plugin code.
 
 | Repository | What it is | Reaches users through this project? |
 | --- | --- | --- |
-| [`monte3l/m3l-groundwork`](https://github.com/monte3l/m3l-groundwork) | Bootstrapper and the `m3l-groundwork-customize` plugin. Its `environments.yml` planner is also checked out here at a pinned commit | The plugin, as a pin in the catalog |
+| [`monte3l/m3l-groundwork`](https://github.com/monte3l/m3l-groundwork) | Bootstrapper and the `groundwork` plugin. Its `environments.yml` planner is also checked out here at a pinned commit | The plugin, as a pin in the catalog |
 | [`monte3l/m3l-prompt-optimizer`](https://github.com/monte3l/m3l-prompt-optimizer) | The `m3l-prompt-optimizer` plugin | As a pin in the catalog |
 | [`monte3l/m3l-output-governor`](https://github.com/monte3l/m3l-output-governor) | The `m3l-output-governor` plugin | As a pin in the catalog |
 | [`monte3l/m3l-design`](https://github.com/monte3l/m3l-design) | The design system | As a verbatim vendored copy under `design/`, kept for its Markdown rules and checked by `node bin/check.mjs` |

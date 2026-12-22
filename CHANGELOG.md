@@ -63,3 +63,4 @@ This repository publishes no releases. The catalog is the product: every change 
 - Moved `m3l-prompt-optimizer` to `m3l-prompt-optimizer--v1.2.0`.
 - Moved `m3l-output-governor` to `m3l-output-governor--v1.2.0`.
 - Moved `m3l-mentor` to `m3l-mentor--v2.3.0`.
+- Renamed `m3l-groundwork-customize` to `groundwork`, the name its `plugin.json` has from `@monte3l/groundwork@1.11.0`. Its skill is now `/groundwork:customize`. A `renames` entry moves existing installs to the new name, and it stays for good.

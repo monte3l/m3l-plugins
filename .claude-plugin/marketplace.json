@@ -7,7 +7,7 @@
   },
   "plugins": [
     {
-      "name": "m3l-groundwork-customize",
+      "name": "groundwork",
       "description": "The groundwork plugin: the /groundwork:customize skill, which tailors a project bootstrapped or adopted by @monte3l/groundwork, and groundwork's guard hooks, which run only in a project that carries a groundwork lock.",
       "category": "development",
       "homepage": "https://github.com/monte3l/m3l-groundwork",
@@ -81,6 +81,7 @@
     }
   ],
   "renames": {
-    "m3l-claude-mentor": "m3l-mentor"
+    "m3l-claude-mentor": "m3l-mentor",
+    "m3l-groundwork-customize": "groundwork"
   }
 }
