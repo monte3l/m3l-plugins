@@ -2,8 +2,8 @@
 name: creating-prs
 description: >-
   Verify quality gates, push the branch, open a PR with a Conventional Commit
-  title and body from commit history, then decide and execute its merge
-  path. Use for /creating-prs, "open a PR", "create a pull request", "ship
+  title and body from commit history, then report its state and merge only on
+  the user's yes. Use for /creating-prs, "open a PR", "create a pull request", "ship
   this for review", "get this merged", or after finishing a fix. Requires gh
   CLI auth.
 allowed-tools: Bash(git status --porcelain) Bash(git fetch origin) Bash(git log origin/main..HEAD --oneline) Bash(gh pr view *)
@@ -11,8 +11,8 @@ allowed-tools: Bash(git status --porcelain) Bash(git fetch origin) Bash(git log 
 
 # creating-prs
 
-Takes a branch with committed work from "ready" to "opened, gated, and
-merged (or left for human review)". Assumes `starting-work` already put you
+Takes a branch with committed work from "ready" to "opened, gated and
+reported to the user, who decides the merge". Assumes `starting-work` already put you
 on the right branch.
 
 ## Steps
@@ -36,24 +36,32 @@ surfacing at merge time instead of now, when it's cheaper to resolve.
 
 ### 3 — Run the full quality gate
 
+Run every command marked **check** in the Commands table of
+`.claude/CLAUDE.md`; together they reproduce the `verify` workflow's lanes:
+
 ```bash
-node --test "tests/*.test.mjs"
-node bin/check-catalog.mjs
-claude plugin validate --strict .
+node --test --experimental-test-coverage --test-coverage-include='bin/**' --test-coverage-lines=80 --test-coverage-branches=80 --test-coverage-functions=80 "tests/*.test.mjs"
 node bin/check.mjs
+tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .
+node --test "tests/property/*.property.test.js"
+shellcheck bin/*.sh
+jq empty $(git ls-files '*.json')
+claude plugin validate --strict .
+node bin/check-catalog.mjs
 ```
 
-Together with `shellcheck bin/*.sh` and `bin/smoke-install.sh`, these
-reproduce the `verify` workflow's lanes (see `.claude/CLAUDE.md`). Fix
-everything they report before pushing — a red check becomes a red CI run and
-a round-trip that costs more than fixing it now. Run `bin/smoke-install.sh`
-when the catalog or a source changed: it clones every pinned plugin.
+Run `bin/smoke-install.sh` too when the catalog or a source changed: it
+clones every pinned plugin. ESLint and the property tests need their
+`npm ci` first (see "Environment setup" in `.claude/CLAUDE.md`). Fix
+everything these report before pushing — a red check becomes a red CI run and
+a round-trip that costs more than fixing it now.
 
 ### 4 — Pre-push review (optional but recommended)
 
 For anything beyond a trivial change, dispatch `code-reviewer` (and
-`silent-failure-hunter` if the diff has error-handling paths) over the diff
-before pushing. Catching a Must-fix here is strictly cheaper than catching
+`silent-failure-hunter` if the diff has error-handling paths) before pushing.
+Give them the range `origin/main...HEAD`: the work is committed by now, so a
+plain `git diff` is empty. Catching a Must-fix here is strictly cheaper than catching
 it after a human reviewer has already looked.
 
 ### 5 — Push
@@ -116,19 +124,18 @@ gh pr view --json mergeable,mergeStateStatus
 ```
 
 If `mergeable: "CONFLICTING"`, resolve the conflict before proceeding to the
-next step — don't arm auto-merge on a PR that can't merge.
+next step.
 
-### 11 — Decide the merge path
+### 11 — Report, and let the user decide the merge
 
-- **CI is required and passing, and the change is low-risk** (docs, a
-  mechanical chore, a well-reviewed small fix): arm auto-merge
-  (`gh pr merge --auto --merge`; this repo merges with a merge commit) and move on — `finishing-work` picks up
-  once it actually merges.
-- **The change is substantive** (a new public symbol, a behavior change, a
-  breaking change): leave the PR open for human review. Report the PR URL
-  and stop here.
-- **CI is still running and the change is low-risk**: arm auto-merge anyway
-  — it fires the moment checks pass, no need to poll.
+**Never merge a PR or arm auto-merge without the user's explicit yes for that
+PR**, however small the change is: a merge to `main` reaches plugin users at
+once. Report the PR URL, the state of its checks and what the change does,
+then ask.
+
+On a yes, run `gh pr merge <number> --auto`. The merge queue takes the PR when
+its required checks pass and squashes it into one commit titled by the PR's
+title. `finishing-work` picks up once it has merged.
 
 ## Notes
 

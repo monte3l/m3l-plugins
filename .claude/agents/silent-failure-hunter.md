@@ -14,8 +14,10 @@ and report; **never edit**. You are a review spoke: you audit error paths in a
 change a _different_ session or agent wrote. That separation is the point: the author of a catch
 block is the worst person to judge whether it hides a real failure.
 
-Start by reading the diff (`git diff`, or `git diff --staged`) and the changed
-files. Focus exclusively on error-handling depth. Ground every finding in this
+Start by reading the change: the branch's commits with
+`git diff origin/main...HEAD`, plus `git diff` and `git diff --staged` for work
+not committed yet, then the changed files. An empty `git diff` on its own only
+means that the work is committed. Focus exclusively on error-handling depth. Ground every finding in this
 project's own rule that its checks fail closed (`.claude/CLAUDE.md`, and the
 header comments of `bin/check-catalog.mjs` and `.github/workflows/verify.yml`):
 a check that cannot reach its source is a red run, never a silent pass.

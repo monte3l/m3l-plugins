@@ -71,18 +71,22 @@ the first failure, typically the last 50–100 lines before the run aborted.
 
 ### 3 — Map to the pipeline step
 
-`.github/workflows/verify.yml` has four lanes, and the aggregate `verify` job
-only reports their results, so read the failing lane, not `verify`:
+The aggregate `verify` job in `.github/workflows/verify.yml` only reports the
+results of the lanes, so read the failing lane, not `verify`:
 
 | Lane | Reproduce locally |
 | --- | --- |
-| `Checks` | `git ls-files -z '*.json' \| xargs -0 -n1 jq empty`, `shellcheck bin/*.sh`, `node --test "tests/*.test.mjs"`, `node bin/check.mjs` (the failing `run:` line in the log names which) |
+| `Checks` | `git ls-files -z '*.json' \| xargs -0 -n1 jq empty`, `shellcheck bin/*.sh`, the unit tests with the coverage gate (the first command in the Commands table of `.claude/CLAUDE.md`), `node bin/check.mjs` (the failing `run:` line in the log names which) |
+| `Lint` | `npm ci --ignore-scripts --prefix tools/dev`, then `tools/dev/node_modules/.bin/eslint -c tools/dev/eslint.config.mjs .` |
+| `Property tests` | `npm ci --ignore-scripts --prefix tests/property`, then `node --test "tests/property/*.property.test.js"` |
 | `Catalog` | `node bin/check-catalog.mjs` (needs network) |
-| `Plugin` | `claude plugin validate --strict .`, then `bin/smoke-install.sh` |
+| `Plugin` | `claude plugin validate --strict .`, then `bin/smoke-install.sh` (needs network) |
+| `Verify (Node 24, previous LTS)`, `Verify (Node 22, Maintenance LTS)` | On that Node major: `node --test "tests/*.test.mjs"`, the property tests, `node bin/check.mjs` |
 | `DCO sign-off` | `git log --format=%B -1 <sha> \| git interpret-trailers --parse --no-divider`; fix with `git commit --amend -s --no-edit` |
 
-For another workflow (`REUSE`, `Workflow lint`, `Docs`, `Pins`, `Gitleaks`), the
-failing step's own `run:` line is the reproduction command.
+For another workflow (`Commit lint`, `Dependency Review`, `Gitleaks`, `REUSE`,
+`Workflow lint`, `Pins`, `ScanCode`), read the failing step in its file under
+`.github/workflows/`: a `run:` line is the reproduction command.
 
 ### 4 — Report the diagnosis
 
