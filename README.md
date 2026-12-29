@@ -28,7 +28,7 @@ Or inside a Claude Code session:
 /plugin install <plugin>@monte3l
 ```
 
-To add the marketplace and install in one step, use `claude plugin install <plugin> --marketplace monte3l/m3l-plugins` or `/plugin install <plugin> --marketplace monte3l/m3l-plugins`. The shell form installs at user scope unless you pass `--scope project` or `--scope local`. The session form opens the plugin's details and asks you to pick a scope.
+To add the marketplace and install in one step, use `claude plugin install <plugin> --marketplace monte3l/m3l-plugins` or `/plugin install <plugin> --marketplace monte3l/m3l-plugins`. The shell form installs at user scope unless you pass `--scope project` or `--scope local`. The session form also installs at user scope, without a confirmation step, since Claude Code 2.1.339. To choose the scope in a session, add the marketplace first, then run `/plugin install <plugin>` with the name alone and pick a scope in the plugin's details.
 
 > [!IMPORTANT]
 > Earlier installs came from three marketplaces: `monte3l` (from `monte3l/m3l-groundwork`), `monte3l-prompt-optimizer` and `monte3l-output-governor`. Claude Code allows one marketplace per name, so remove the old one first, then add this one. Plugin ids do not change.

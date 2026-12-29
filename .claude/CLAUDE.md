@@ -96,6 +96,8 @@ Remove it when it is fixed. -->
   plugin that has a `CLAUDE.md` at its root.
 - In the Claude Code sandbox, put `NODE_USE_ENV_PROXY=1` in front of `node bin/check-catalog.mjs` and
   `node bin/bump-pins.mjs --apply`. Both use Node's `fetch`, which ignores the proxy without it.
+- In the sandbox `npm ci` fails with `EROFS`, because `~/.npm` is read-only there. Add
+  `--cache "$TMPDIR/npm-cache"`.
 - In the sandbox on macOS `bin/smoke-install.sh` fails at `mktemp` with `Operation not permitted`. Ask
   a person to run it, or read the `Plugin` lane in CI.
 - `.claude/hooks/guard-secret-writes.mjs` also blocks a Bash command it cannot read completely, such as

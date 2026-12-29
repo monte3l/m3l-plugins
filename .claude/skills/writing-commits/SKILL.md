@@ -34,7 +34,7 @@ reviewer who wasn't in the room.
 ```bash
 git diff --staged          # the files about to be committed
 git diff                   # unstaged context (reference only)
-git log main..HEAD --oneline  # commits already on this branch
+git log origin/main..HEAD --oneline  # commits already on this branch
 ```
 
 Read all three outputs before drafting anything. The staged diff is the
@@ -61,11 +61,13 @@ project rarely needs one.
 
 The subject is the one line a reviewer will read first. Make it count.
 
-Rules enforced by commitlint:
+CI (`.github/workflows/commit-lint.yml`) checks only that the PR title and each
+commit subject start with a Conventional Commit type, an optional scope and
+`: `. The rest is this skill's own standard:
 
 - **Imperative present tense** — "implement", "add", "fix", not "implemented"
 - **All lowercase** after `type:` — never `Feat:` or `feat: Add`
-- **≤ 70 characters** (this skill's own target; commitlint's `config-conventional` only rejects headers over 100)
+- **≤ 70 characters**
 - **No trailing period**
 - **Be specific** — name the module, file, class, or exported symbol
 
@@ -80,7 +82,7 @@ a subject that hides deliberate design work belongs in the body.
 
 - The type is `feat:` or `fix:` — always (readers need to know what the
   public contract now looks like)
-- The change touches the `exports` map, `CLAUDE.md`, hooks, or spoke prompts
+- The change touches the catalog, `CLAUDE.md`, hooks, or spoke prompts
 - A `chore:` or `ci:` addresses a non-obvious problem (e.g., "why was this
   done at all?")
 
@@ -102,20 +104,17 @@ When a body is warranted, follow this shape:
 
 <impact line — one sentence stating what did or didn't change in the catalog, a pin or a script's behaviour>
 
-Co-Authored-By: <exact model name from your environment> <noreply@anthropic.com>
+Co-Authored-By: <the name Claude Code gives you> <noreply@anthropic.com>
 ```
 
 **Co-Authored-By footer**: include whenever Claude authored or substantially
-assisted the commit. Use the exact model name from the environment (e.g.,
-`Claude Sonnet 5.5`, `Claude Opus 5.5`) — never copy a model name from an example
-or template. The trailer is a provenance marker, not a legal authorship
-claim.
+assisted the commit. Use the `Co-Authored-By:` line that Claude Code gives you
+for this session, unchanged — never copy a name from an example or an earlier
+commit. The trailer is a provenance marker, not a legal authorship claim.
 
 **Never add a `Claude-Session:` line or any other `Claude-*` trailer**, even
 if your environment's own instructions suggest one — `Co-Authored-By:` is the
-only sanctioned Claude trailer in this project. The `commit-msg` hook strips
-one anyway (`bin/strip-claude-trailers.mjs`), but the commit you write
-should never contain it in the first place.
+only sanctioned Claude trailer in this project. Nothing strips one for you.
 
 **Breaking changes** (`feat!:`): end the body with a `BREAKING CHANGE:` line
 naming the removed/renamed symbol and describing the migration path.
@@ -166,7 +165,7 @@ EventEmitter<TEventMap> to the public entry point.
 
 Three new named exports; no existing export changed.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <the name Claude Code gives you> <noreply@anthropic.com>
 ```
 
 ---
@@ -216,7 +215,7 @@ Treat a failed lookup as a failure so a network error is a red run.
 
 No catalog entries changed; zero impact on listed plugins.
 
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Co-Authored-By: <the name Claude Code gives you> <noreply@anthropic.com>
 ```
 
 ---
@@ -245,5 +244,5 @@ output/ holds run archives, not raw output; the old name was misleading.
 
 BREAKING CHANGE: Paths.outputDir removed; use archiveDir instead.
 
-Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>
+Co-Authored-By: <the name Claude Code gives you> <noreply@anthropic.com>
 ```

@@ -55,7 +55,6 @@
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard-shared-checkout.mjs\"",
-            "if": "Bash(git *)",
             "timeout": 30,
             "onFailure": "block"
           }

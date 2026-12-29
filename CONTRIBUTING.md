@@ -47,7 +47,7 @@ Report a suspected security vulnerability privately. See [`SECURITY.md`](SECURIT
 
 By signing off a commit (`git commit -s`) you certify the [Developer Certificate of Origin](https://developercertificate.org/): that you wrote the change, or otherwise have the right to submit it under this project's license. CI enforces it: the `DCO sign-off` job, a required check and a lane `verify` waits on, fails a pull request when any commit it adds lacks a `Signed-off-by: Name <email>` trailer whose email is that commit's author or committer email. Merge commits are skipped, and so are a Dependabot pull request's own commits. To fix a failure, run `git commit --amend -s --no-edit` for the last commit, or `git rebase --signoff <base>` for several, and force-push your own branch.
 
-Branch from `main` as `feat/, `fix/`, `ci/`, `chore/` or `docs/` plus a slug, and open a pull request. Merge with a merge commit.
+Branch from `main` as `feat/`, `fix/`, `ci/`, `chore/` or `docs/` plus a slug, and open a pull request. The merge queue squashes it into one commit whose subject is the pull request's title, so the title is a Conventional Commit too.
 
 ## Tests
 
