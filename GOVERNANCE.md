@@ -1,6 +1,6 @@
 # Governance
 
-**In short:** two people hold every right over this repository, and one of them writes nearly everything. No change reaches `main` without the other's approval, and no one can bypass that. This document says who decides what, who may get access, what happens if someone becomes unavailable, and which Gold-level badge criteria the project does not meet.
+**In short:** two people hold every right over this repository, and one of them writes nearly everything. No change an owner writes reaches `main` without the other's approval, and no one can bypass that. This document says who decides what, who may get access, what happens if someone becomes unavailable, and which Gold-level badge criteria the project does not meet.
 
 The model is a **small-team, owner-run** one: no board and no vote. It exists to satisfy the [OpenSSF Best Practices](https://www.bestpractices.dev/projects/15760) Silver criteria `governance`, `roles_responsibilities` and `access_continuity`, and Baseline `OSPS-GV-01` and `OSPS-GV-04`. It also records, in plain terms, the Gold criteria this project cannot meet.
 
@@ -8,7 +8,7 @@ This file adds to the [organization's governance](https://github.com/monte3l/.gi
 
 ## Decision-making
 
-- **Day-to-day changes** (a pin bump, a docs fix, a CI change) are proposed as a pull request by one owner and approved by the other. The `main` ruleset requires one approval from a code owner who is not the author, approval of the last push, resolved review threads, signed commits and the required checks. Its bypass list is empty, so nobody can skip any of it.
+- **Day-to-day changes** (a pin bump, a docs fix, a CI change) are proposed as a pull request by one owner and approved by the other. The `main` ruleset requires one approval from someone with write access who is not the author, so an owner's pull request needs the other owner. A patch or minor Dependabot update is approved by the auto-merge App instead. The ruleset also requires approval of the last push, resolved review threads, signed commits and the required checks. Its bypass list is empty, so nobody can skip any of it.
 - **Larger changes** (a new plugin, a change to what `bin/check-catalog.mjs` enforces, a change to a workflow's permissions) are discussed in an issue first, so the reasoning is public and searchable.
 - **Listing or removing a plugin** follows [`CONTRIBUTING.md`](CONTRIBUTING.md#listing-a-plugin). A listed plugin is never renamed.
 - **Disputes.** The two owners decide together. If they disagree, the change does not merge: the ruleset needs both. A contributor who disagrees with a decision can reopen it in the issue.

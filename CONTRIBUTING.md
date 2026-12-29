@@ -112,7 +112,7 @@ Decision records are kept in the owners' private Confluence space, not in this r
 
 ## Code review
 
-Every pull request needs one approval from a code owner other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. What a reviewer checks:
+Every pull request needs one approval from someone with write access other than its author, and every review thread resolved. The `main` ruleset enforces both with no bypass. `.github/CODEOWNERS` asks both owners to review, and an owner's pull request needs the other owner. A patch or minor Dependabot update is approved by the auto-merge App instead. What a reviewer checks:
 
 - **Correctness.** The change does what it says, with tests.
 - **Fail-closed behavior.** A lookup that fails is reported, never swallowed, and no optional chaining hides an error that should surface.
