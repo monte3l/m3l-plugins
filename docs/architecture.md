@@ -54,7 +54,7 @@ Every network or parse failure throws, so a caller fails closed. Nothing in `bin
  pull request, committed through the API as the App (so GitHub signs it)
         |  required checks run: verify, Dependency Review, CodeQL, Gitleaks, DCO sign-off
         v
- a code owner approves and merges -> the pin is live
+ an owner approves and merges -> the pin is live
 ```
 
 A forged dispatch can at worst open a pull request for a release that really exists, because the new `ref` and `sha` come from `git ls-remote`, never from the payload. A person still reviews and merges. Once a day, `pins.yml / check` runs `bump-pins.mjs --check` and opens or updates one issue when a pin is stale.
