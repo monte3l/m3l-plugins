@@ -33,8 +33,8 @@ The boundaries are drawn in [`architecture.md`](architecture.md#trust-boundaries
 | Fail-safe defaults | Every lookup that throws is reported as a problem, never swallowed. `verify` needs an explicit `success` from every lane, so a skipped or cancelled lane fails closed |
 | Complete mediation | The `main` ruleset applies to every change, the maintainers included. The bypass list is empty |
 | Open design | The repository, the scripts, the policies and this document are public. Nothing depends on obscurity |
-| Separation of privilege | A change needs an author, a different approver, signed commits and passing checks. Moving a pin needs a person to merge, even when automation opened the pull request |
-| Least privilege | Workflows start from `permissions: {}`. The App token for pins is scoped to one repository and two permissions, and the pin and cleanup jobs run in environments restricted to `main` |
+| Separation of privilege | A change needs an author, a different approver, signed commits and passing checks. The approver is a person, except for a patch or minor Dependabot update, which the auto-merge App approves. Moving a pin needs a person to merge, even when automation opened the pull request |
+| Least privilege | Every workflow starts from empty or read-only permissions, and each write scope is set on the job that needs it. The App token for pins is scoped to one repository and two permissions, and the pin and cleanup jobs run in environments restricted to `main` |
 | Least common mechanism | Three separate install directories (`tools/ci`, `tools/dev` and `tests/property`), each with its own lockfile, so one tool's tree never widens another's |
 | Psychological acceptability | One command per check, documented in the README, and the same commands run locally and in CI |
 
@@ -54,7 +54,7 @@ The boundaries are drawn in [`architecture.md`](architecture.md#trust-boundaries
 ## Residual risks
 
 - **A compromised plugin repository** that publishes a malicious release under a new tag. The pin review is the control: a person reads the diff of the catalog, but not the plugin's code. Each plugin's own repository carries its own checks.
-- **Two accounts** are enough to merge any change. The organization requires two-factor authentication, and the ruleset requires signed commits, but a compromise of both owners defeats the review control.
+- **Two accounts** are enough to merge any change, and a patch or minor Dependabot update merges with no person: the auto-merge App approves it, and the required checks are the control. The organization requires two-factor authentication, and the ruleset requires signed commits, but a compromise of both owners defeats the review control.
 - **The `plugin` lane runs the Claude Code binary it installs**, to validate the catalog and install the plugins. The install script does not run (`--ignore-scripts`), the binary comes from a platform package pinned by integrity hash, and the job holds read-only permissions and no secrets. See [`SECURITY.md`](../SECURITY.md#packages-installed-in-ci).
 - **An organization secret reaches every workflow in this repository**, not only the job that names it. The Gitleaks license is the one organization Actions secret shared with this repository, so a malicious change to a workflow could read it. The control is the approval the `main` ruleset requires from someone other than the author. The auto-merge App gives that approval for a patch or minor Dependabot update, which can move an action's pin, and `SECURITY.md` records both. The release and janitor App secrets are not in this group: they are secrets of the `release` and `env-janitor` environments, each limited to `main`, which a job on another branch cannot enter. The Dependabot App keys are organization Dependabot secrets, which only a run that Dependabot starts can read.
 - **GitHub** is trusted. An outage or compromise of it is outside what this project can prevent.
