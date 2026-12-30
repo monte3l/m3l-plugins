@@ -108,7 +108,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 | `SLACK_ALERTS_WEBHOOK_URL` | An incoming webhook of a Slack channel | Secret of the `slack-alerts` environment, which deploys from `main` only | `failure-notice.yml`, to post one line when a workflow run on `main` fails or times out | It posts to that channel and reads nothing |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | A Cloudflare API token and the account id | Secrets of the `docs-cloudflare` environment, limited to `main` | Nothing. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298). They are deleted with the environment | The token is limited to Workers Scripts and Routes on the `monte3l.com` zone, with an expiry of at most one year |
 | `GITLEAKS_LICENSE` | The license key the Gitleaks action needs for an organization-owned repository | Organization secret, visible to selected repositories | `gitleaks.yml` | It licenses a scanner and authenticates to nothing else. Annual renewal |
-| `GITHUB_TOKEN` | GitHub's automatic per-run token | Created for each run | Every workflow | Each job sets its own `permissions:` block, and the repository default is read-only |
+| `GITHUB_TOKEN` | GitHub's automatic per-run token | Created for each run | Every workflow | Every workflow sets `permissions:` at the top, a job that needs a write scope sets its own block, and the repository default is read-only |
 
 ### Storing
 
@@ -121,21 +121,27 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 ### Accessing
 
 - Only the two organization owners, `enri3l` and `giulmonte`, can create, replace or delete a secret. GitHub never shows a stored value back. The organization requires two-factor authentication, by authenticator app or hardware key (see [`CONTRIBUTING.md`](CONTRIBUTING.md#account-security)).
-- No fork pull request receives a secret, and no workflow uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it has no checkout and no action, reads event data only through `env`, and skips a run from a fork.
+- No fork pull request receives a secret, and no workflow uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it has no checkout and no action, passes event data to its script only through `env`, and skips a run from a fork.
 
 ### Rotating
 
 1. **At once** when a secret is exposed or suspected to be, or when someone with access to it leaves or loses a device that held a key.
 2. **A credential that can expire is issued with an expiry of at most one year.** None is in use. The unused Cloudflare token is deleted, not renewed.
-3. **A credential that cannot expire is replaced at least once a year.** That includes the three GitHub App private keys. For the janitor and release Apps, generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one, delete the old key, then run the workflow that uses it to prove the new one works. Those two keys were last rotated on 2026-12-01 and are next due on 2027-12-01. The Dependabot App's key is replaced the same way, except that an owner stores it in the organization's Dependabot secrets, which that script does not write.
+3. **A credential that cannot expire is replaced at least once a year.** That includes the three GitHub App private keys. For the janitor and release Apps, generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one. Those two keys were last rotated on 2026-12-01 and are next due on 2027-12-01. An owner stores the Dependabot App's new key in the organization's Dependabot secrets, which that script does not write. Prove the new key as the table below says, and delete the old one after that.
 4. **`GITLEAKS_LICENSE`** is replaced when the license renews, or on exposure.
 5. A rotation is recorded in the PR or issue that makes it, never with the value.
+
+| Key | What proves the new one in this repository |
+| --- | --- |
+| Janitor App | A manual run of `environments.yml`, which is a dry run by default and still mints the token |
+| Release App | The next `release-published` dispatch from a plugin repository. Only that event starts the `bump` job of `pins.yml`: a manual run starts the stale-pin check, which does not use the key |
+| Dependabot App | The next Dependabot pull request. No one can start `dependabot-automerge.yml` by hand |
 
 To compare this inventory with what is set, list names and dates with `gh api orgs/monte3l/actions/secrets`, `gh api orgs/monte3l/dependabot/secrets`, `gh api repos/monte3l/m3l-plugins/actions/organization-secrets` and `gh api repos/monte3l/m3l-plugins/environments/ENVIRONMENT/secrets` for `release`, `env-janitor`, `slack-alerts` and `docs-cloudflare`. `bin/env-secrets.sh check` in `monte3l/.github` does the same for the environment secrets of every repository and flags a copy a rotation missed.
 
 ### If one is exposed
 
-Revoke it at the source first (the App's private key, the license, or the unused Cloudflare token), then replace it, update the GitHub secret and re-run the workflow that uses it. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
+Revoke it at the source first (the App's private key, the Slack webhook, the license, or the unused Cloudflare token), then replace it and update the GitHub secret. Prove a new App key as the table under "Rotating" says. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
 
 ## Packages installed in CI
 

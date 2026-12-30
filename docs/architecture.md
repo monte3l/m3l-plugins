@@ -63,7 +63,7 @@ The `release` environment has required reviewers, so each `bump` run waits until
 
 ## Workflows
 
-Every workflow starts with `permissions: {}` or `contents: read`, and each job sets only what it needs. Every action is pinned to a commit SHA. No workflow uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it has no checkout and no action, reads event data only through `env`, and skips a run from a fork.
+Every workflow starts with `permissions: {}` or `contents: read`, except `scorecard.yml`, which starts with `read-all`, and each write scope is set on the job that needs it. Every action is pinned to a commit SHA. No workflow uses `pull_request_target`. `failure-notice.yml` is the one `workflow_run`: it has no checkout and no action, passes event data to its script only through `env`, and skips a run from a fork.
 
 | Workflow | Trigger | Writes | Secrets |
 | --- | --- | --- | --- |
