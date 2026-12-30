@@ -70,6 +70,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, and each job s
 | `verify.yml` | push to `main`, pull request, merge queue | Nothing | None |
 | `dependency-review.yml` | pull request | Nothing | None |
 | `gitleaks.yml` | push, pull request, weekly, manual | Nothing | `GITLEAKS_LICENSE` |
+| `secret-scan.yml` | push to `main`, pull request, weekly, manual, merge queue | Nothing | None |
 | `reuse.yml`, `workflow-lint.yml` | push, pull request | Nothing | None |
 | `commit-lint.yml` | pull request, including an edit of its title | Nothing | None |
 | `scancode.yml` | push to `main`, pull request | Nothing | None |

@@ -59,6 +59,7 @@ This is the policy for two kinds of automated finding: software composition anal
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
 | CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
 | Gitleaks and GitHub secret scanning with push protection | Every push and pull request, and weekly in full | Fails the PR, or blocks the push |
+| Secret scan (`secret-scan.yml`), run by Betterleaks. Not required on `main` yet | Every pull request and push to `main`, and weekly in full | Fails its check. It runs beside Gitleaks, which stays the required one |
 | Dependabot alerts and updates (`dependabot.yml`) | Weekly, for GitHub Actions and the three npm tool directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the PR |
 
@@ -72,7 +73,7 @@ This is the policy for two kinds of automated finding: software composition anal
 | A license outside the allow-list | A PR that adds one does not merge. Either the dependency is removed, or the license is added to the allow-list in the same PR with the reason in its description |
 | A SAST (CodeQL) alert | A new alert of error severity or critical or high security severity blocks the PR. One in merged code at medium or higher is fixed within 60 days of triage. A dismissed alert records its reason in GitHub |
 
-This repository publishes no releases, so there is no release to hold back. The equivalent gate is the merge: a pull request that fails these checks cannot merge, and the checks are required by the `main` ruleset.
+This repository publishes no releases, so there is no release to hold back. The equivalent gate is the merge: a pull request that fails a check the `main` ruleset requires cannot merge.
 
 ### Process
 
@@ -110,7 +111,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 ### Storing
 
 - A secret lives only in GitHub Actions secrets, at the narrowest scope that works. It never goes in a file, a repository variable or a log.
-- Secret scanning and push protection are on, and Gitleaks scans every push and pull request and runs weekly in full (`.gitleaks.toml`).
+- Secret scanning and push protection are on, and Gitleaks scans every push and pull request and runs weekly in full (`.gitleaks.toml`). Betterleaks runs beside it in `secret-scan.yml` (`.betterleaks.toml`) and needs no secret.
 
 > [!NOTE]
 > The janitor and release App secrets are secrets of the `env-janitor` and `release` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. `GITLEAKS_LICENSE` is the one **organization** secret still shared with selected repositories: GitHub makes it available to every workflow in the repository, on any branch. For it the controls are the rule that it is named only in the workflow that needs it, and review: the `main` ruleset requires one approval from someone with write access other than the author, so one owner cannot merge a workflow change alone. The exception is a patch or minor Dependabot update, which can move the commit an action is pinned to: the auto-merge App approves it, and it merges once the required checks pass.
@@ -137,6 +138,8 @@ Revoke it at the source first (the App's private key, the license, or the unused
 ## Packages installed in CI
 
 The `plugin` lane of `verify.yml` installs `@anthropic-ai/claude-code` from `tools/ci/` with `--ignore-scripts`, so its install script does not run. That script only copies the native binary out of the platform package, which npm already fetched from the same lockfile, so the lane puts that package's directory on `PATH` and runs the binary from there. The lockfile pins both packages by integrity hash, Dependabot proposes bumps after a one-day cooldown, and the job holds read-only permissions and no secrets. The same lane installs the listed plugins into a throwaway profile, which clones each pinned commit.
+
+`secret-scan.yml` downloads the Betterleaks release archive and checks it against a SHA-256 written in the workflow before it unpacks it. The job holds read-only permissions and no secrets. Dependabot does not read that pin, so it is moved by hand, version and digest together.
 
 ## Accepted OpenSSF Scorecard findings
 

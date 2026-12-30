@@ -18,7 +18,7 @@ The asset is the integrity of `.claude-plugin/marketplace.json` on `main`. Whoev
 | A hostile value ends up in a URL | A crafted `sha`, owner or path reaches `raw.githubusercontent.com` | `fetchManifest` allow-lists each part and rejects `..` | `fetchManifest`, `tests/catalog.test.mjs` |
 | A malicious change merges | A compromised or careless account | One approval from someone other than the author with no bypass (the auto-merge App gives it for a patch or minor Dependabot update), signed commits, two-factor authentication for the organization, required checks | `main` ruleset, `GOVERNANCE.md` |
 | CI is turned against the repository | Template injection, a pinned action replaced, a leaked token | Per-job permissions, `persist-credentials: false`, every action pinned to a SHA, values passed through `env:`, zizmor and actionlint on every change | `.github/workflows/`, `workflow-lint.yml` |
-| A secret leaks | A token committed or logged | Secret scanning with push protection, gitleaks on every push and pull request, narrow secret scope. The inventory is in `SECURITY.md` | `SECURITY.md#secrets-and-credentials` |
+| A secret leaks | A token committed or logged | Secret scanning with push protection, Gitleaks and Betterleaks on every pull request and push to `main`, narrow secret scope. The inventory is in `SECURITY.md` | `SECURITY.md#secrets-and-credentials` |
 | A dependency of the CI tools is compromised | A malicious version of `eslint`, `fast-check` or Claude Code | Exact versions and integrity hashes in committed lockfiles, a cooldown on Dependabot bumps, `--ignore-scripts` on every lane, read-only tokens and no secrets in the lanes that install | `.github/dependabot.yml`, `verify.yml` |
 
 ## Trust boundaries
@@ -47,7 +47,7 @@ The boundaries are drawn in [`architecture.md`](architecture.md#trust-boundaries
 | CWE-78, OS command injection | `git ls-remote` and the scripts the workflows run | `execFileSync` with an argument array, never a shell string. Workflow values reach `run:` only through `env:` |
 | CWE-94, code injection in CI | Template expansion in workflows | zizmor reports none. No workflow interpolates event data into a script |
 | CWE-200, exposure of sensitive information | Logs and error messages | A refusal reason shows only the first 80 printable characters of a value, and no secret is ever written to a log |
-| CWE-494, download of code without integrity check | Installing plugins and CI tools | The plugin pin holds a full commit SHA. The CI tools are installed from lockfiles with integrity hashes |
+| CWE-494, download of code without integrity check | Installing plugins and CI tools | The plugin pin holds a full commit SHA. The npm CI tools are installed from lockfiles with integrity hashes, and the Betterleaks archive is checked against a SHA-256 in `secret-scan.yml` before it is unpacked |
 | CWE-918, server-side request forgery | `fetchManifest` builds a URL from catalog data | The host is fixed, and every variable part is allow-listed first. CodeQL's `js/file-access-to-http` alert on this was dismissed as a false positive with that reason recorded |
 | CWE-829, inclusion of functionality from an untrusted source | Third-party actions | Every action is pinned to a commit SHA, and Dependabot proposes bumps after a cooldown |
 
