@@ -52,7 +52,8 @@ Every network or parse failure throws, so a caller fails closed. Nothing in `bin
         |    3. rewrite ref, sha, description; add the CHANGELOG line
         v
  pull request, committed through the API as the App (so GitHub signs it)
-        |  required checks run: verify, Dependency Review, CodeQL, Secret scan, DCO sign-off, Commit lint
+        |  required checks run: verify, Dependency Review, Secret scan, DCO sign-off, Commit lint
+        |  a code-scanning rule also blocks the merge on a new serious CodeQL alert
         v
  an owner approves and merges -> the pin is live
 ```
@@ -68,10 +69,11 @@ Every workflow starts with `permissions: {}` or `contents: read`, except `scorec
 | Workflow | Trigger | Writes | Secrets |
 | --- | --- | --- | --- |
 | `verify.yml` | push to `main`, pull request, merge queue | Nothing | None |
-| `dependency-review.yml` | pull request | Nothing | None |
+| `dependency-review.yml` | pull request, merge queue | Nothing | None |
 | `secret-scan.yml` | push to `main`, pull request, weekly, manual, merge queue | Nothing | None |
-| `reuse.yml`, `workflow-lint.yml` | push, pull request | Nothing | None |
-| `commit-lint.yml` | pull request, including an edit of its title | Nothing | None |
+| `reuse.yml` | push to `main`, pull request | Nothing | None |
+| `workflow-lint.yml` | push to `main` and pull request, only when a workflow changes | Nothing | None |
+| `commit-lint.yml` | pull request, including an edit of its title, and merge queue | Nothing | None |
 | `scancode.yml` | push to `main`, pull request | Nothing | None |
 | `labeler.yml` | pull request | `pull-requests: write`, labels only | None |
 | `scorecard.yml` | push to `main`, weekly, manual | `security-events: write`, `id-token: write` | None |

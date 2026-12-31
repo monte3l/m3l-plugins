@@ -57,11 +57,11 @@ This is the policy for two kinds of automated finding: software composition anal
 | Check | When | On a finding |
 | --- | --- | --- |
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
-| CodeQL default setup, `javascript-typescript` and `actions`. Its `CodeQL` check is required on `main` | Every push and pull request | Fails the PR on a new alert of error severity or critical or high security severity, which is GitHub's default threshold |
+| CodeQL default setup, `javascript-typescript` and `actions`. The `main` ruleset gates on its results with a code-scanning rule, not a required status check | Every push and pull request | Blocks the merge on a new alert of error severity or of high or critical security severity |
 | GitHub secret scanning with push protection | Every push | Blocks a push that holds a secret it recognizes |
 | Secret scan (`secret-scan.yml`), run by Betterleaks, required on `main` | Every pull request and push to `main`, and weekly in full | Fails the PR |
 | Dependabot alerts and updates (`dependabot.yml`) | Weekly, for GitHub Actions and the three npm tool directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
-| zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails the PR |
+| zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails its own check, which the `main` ruleset does not require |
 
 ### Remediation thresholds
 
@@ -116,7 +116,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 - Secret scanning and push protection are on, and Betterleaks scans every pull request and push to `main` and runs weekly in full (`secret-scan.yml`, `.betterleaks.toml`). It needs no secret.
 
 > [!NOTE]
-> The janitor and release App secrets and the Slack webhook are secrets of the `env-janitor`, `release` and `slack-alerts` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. `GITLEAKS_LICENSE` is the one **organization** Actions secret still shared with this repository. No workflow uses it, but until it is deleted GitHub makes it available to every workflow in the repository, on any branch. For it the control is review: the `main` ruleset requires one approval from someone with write access other than the author, so one owner cannot merge a workflow change alone. The exception is a patch or minor Dependabot update, which can move the commit an action is pinned to: the auto-merge App approves it, and it merges once the required checks pass.
+> The janitor and release App secrets and the Slack webhook are secrets of the `env-janitor`, `release` and `slack-alerts` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. `GITLEAKS_LICENSE` is the one **organization** Actions secret still shared with this repository. No workflow uses it, but until it is deleted GitHub makes it available to every workflow in the repository, on any branch. Review does not protect it: a workflow on a branch can read it before anyone approves a pull request. Write access is therefore access to it (see [`GOVERNANCE.md`](GOVERNANCE.md#granting-access)).
 
 ### Accessing
 
