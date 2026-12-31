@@ -97,7 +97,7 @@ The first four also run on your machine with the commands above. Locally, the te
 | Commit messages | Conventional Commits, signed off and signed | The `Commit lint` and `DCO sign-off` jobs, and the `main` ruleset |
 | Markdown | The m3l-design rules: bold, never italics or underlines, an alert matched to severity and never more than two in a row, tables for tabular data | Review, and `node bin/check.mjs` |
 
-A change that breaks one of these fails a required check. There is no separate style review: the tooling is the standard.
+A change that breaks the JavaScript, shell or commit message rules, or a Markdown rule that `node bin/check.mjs` tests, fails a required check. A change that breaks the workflow or license rules fails the `actionlint`, `zizmor` or `REUSE` check, which the `main` ruleset does not require: fix it before you ask for a merge. There is no separate style review: the tooling is the standard.
 
 ## Scope of a pull request
 
@@ -165,7 +165,8 @@ Then add one entry to `.claude-plugin/marketplace.json` and a row to the plugin 
 When a listed plugin ships a release, its release workflow sends
 `release-published` and the `pins` workflow opens a pull request that moves
 that plugin's pin, copies its `plugin.json` description (`check-catalog` requires them to match) and adds the `CHANGELOG.md` line. Review the diff and merge
-it: `check-catalog` and the smoke install run on it as required checks. The
+it: `check-catalog` and the smoke install run on it as lanes of the required
+`verify` check. The
 pull request takes the new `ref` and `sha` from `git ls-remote`, never from the
 dispatch, and moves only the repository that released.
 

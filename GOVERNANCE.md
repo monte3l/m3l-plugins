@@ -21,7 +21,7 @@ If one owner is unavailable, the other cannot merge their own pull request. The 
 | Role | Held by | Responsibilities |
 | --- | --- | --- |
 | **Owner and maintainer** | [Enrico Lionello](https://github.com/enri3l) (`enri3l`) | Writes most changes, triages issues, makes design decisions, holds admin on the repository and ownership of the `monte3l` organization |
-| **Owner and reviewer** | [Giulia Montevecchi](https://github.com/giulmonte) (`giulmonte`) | Approves and merges pull requests, holds the same admin and ownership rights, and is the code owner who approves the maintainer's changes |
+| **Owner and reviewer** | [Giulia Montevecchi](https://github.com/giulmonte) (`giulmonte`) | Approves and merges pull requests, holds the same admin and ownership rights, and approves the maintainer's changes |
 | **Security contact** | Both owners | Receive reports through [private vulnerability reporting](SECURITY.md#reporting-a-vulnerability) and follow the [response process](SECURITY.md#response-process) |
 | **Contributor** | Anyone opening an issue | Follows [`CONTRIBUTING.md`](CONTRIBUTING.md). Pull requests are limited to collaborators, so an issue is the contribution |
 
@@ -59,7 +59,7 @@ Each plugin is a separate product with its own repository, maintainers' checks a
 
 If one owner becomes unavailable, the other must still be able to triage, merge and respond to a report within about a week. Two things make that true today:
 
-- **Both owners hold GitHub administration independently.** Either can manage the `main` ruleset, the organization's and the repository's secrets (including the environment secrets) and the four GitHub App installations (release, environment cleanup, sync and audit) without the other.
+- **Both owners hold GitHub administration independently.** Either can manage the `main` ruleset, the organization's and the repository's secrets (including the environment secrets) and the GitHub App installations (release, environment cleanup, Dependabot auto-merge, sync and audit) without the other.
 - **The `main` ruleset requires signed commits, not a particular key.** Signing is configured per machine, so a lost key blocks commits only until its owner configures a new one.
 
 Beyond that, each owner keeps an **emergency access kit** for their own accounts: recovery codes, and a backup and revocation certificate for their signing key, held in a password manager's emergency-access feature or an equivalent sealed offline copy. The kit and its executor are not described here, because naming a person or storing a secret in a public repository would defeat the purpose. Recovery uses GitHub's ordinary account-recovery flows and `gh api` calls against the ruleset, both already documented.
