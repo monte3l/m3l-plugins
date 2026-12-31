@@ -57,11 +57,13 @@ This is the policy for two kinds of automated finding: software composition anal
 | Check | When | On a finding |
 | --- | --- | --- |
 | Dependency Review (`dependency-review.yml`), required on `main` | Every pull request | Fails the PR if it adds or updates a dependency with a high or critical known vulnerability, or a license outside the allow-list in that file |
-| CodeQL default setup, `javascript-typescript` and `actions`. The `main` ruleset gates on its results with a code-scanning rule, not a required status check | Every push and pull request | Blocks the merge on a new alert of error severity or of high or critical security severity |
+| CodeQL default setup, `javascript-typescript` and `actions`. The `main` ruleset gates on its results with a code-scanning rule, not a required status check | Every pull request and push to `main` | Blocks the merge on a new alert of error severity or of high or critical security severity, with the exceptions below |
 | GitHub secret scanning with push protection | Every push | Blocks a push that holds a secret it recognizes |
 | Secret scan (`secret-scan.yml`), run by Betterleaks, required on `main` | Every pull request and push to `main`, and weekly in full | Fails the PR |
 | Dependabot alerts and updates (`dependabot.yml`) | Weekly, for GitHub Actions and the three npm tool directories | Opens an update PR. An alert on a locked dependency published after a merge is how a late advisory is caught |
 | zizmor and actionlint (`workflow-lint.yml`) | Every change to a workflow | Fails its own check, which the `main` ruleset does not require |
+
+GitHub [does not apply the CodeQL rule](https://docs.github.com/en/code-security/concepts/code-scanning/merge-protection#exceptions-and-limitations) to a Dependabot pull request that default setup analyzes, or to a merge queue group. An alert there does not stop the merge, but `main` is scanned after it.
 
 ### Remediation thresholds
 
@@ -71,7 +73,7 @@ This is the policy for two kinds of automated finding: software composition anal
 | A medium SCA vulnerability | Fixed within 60 days, through a dependency update |
 | A low SCA vulnerability | Fixed in the normal course of dependency updates, with no deadline |
 | A license outside the allow-list | A PR that adds one does not merge. Either the dependency is removed, or the license is added to the allow-list in the same PR with the reason in its description |
-| A SAST (CodeQL) alert | A new alert of error severity or critical or high security severity blocks the PR. One in merged code at medium or higher is fixed within 60 days of triage. A dismissed alert records its reason in GitHub |
+| A SAST (CodeQL) alert | A new alert of error severity or critical or high security severity blocks the PR, except a Dependabot PR, where GitHub does not apply the rule. One in merged code at medium or higher is fixed within 60 days of triage. A dismissed alert records its reason in GitHub |
 
 This repository publishes no releases, so there is no release to hold back. The equivalent gate is the merge: a pull request that fails a check the `main` ruleset requires cannot merge.
 
@@ -98,7 +100,7 @@ This is the policy for the secrets this repository uses: how they are stored, wh
 
 ### Inventory
 
-As of 2026-11-26, read from the workflows and from the GitHub API, which lists secret names and dates and never values. The rows for `DEPENDABOT_APP_*` and `SLACK_ALERTS_WEBHOOK_URL` were added on 2026-12-30, from the workflows and `blueprint/` in `monte3l/.github`. The row for `GITLEAKS_LICENSE` was checked again on 2026-12-31:
+As of 2026-11-26, read from the workflows and from the GitHub API, which lists secret names and dates and never values. The rows for `DEPENDABOT_APP_*` and `SLACK_ALERTS_WEBHOOK_URL` were added on 2026-12-30, from the workflows and `blueprint/` in `monte3l/.github`:
 
 | Secret | What it is | Stored at | Used by | Scope and expiry |
 | --- | --- | --- | --- | --- |
@@ -107,7 +109,6 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 | `DEPENDABOT_APP_CLIENT_ID`, `DEPENDABOT_APP_PRIVATE_KEY` | Client ID and private key of the organization's Dependabot auto-merge GitHub App | Organization Dependabot secrets, with access for all repositories. GitHub gives a Dependabot secret only to a run that Dependabot starts | `dependabot-automerge.yml`, which passes them by name to the shared `dependabot-merge.yml` in `monte3l/.github`, to approve a patch or minor Dependabot update and turn on auto-merge | The token it mints is limited to this repository: `contents: write`, `pull-requests: write`, `workflows: write`. The private key has no expiry date in GitHub and is rotated by hand every year |
 | `SLACK_ALERTS_WEBHOOK_URL` | An incoming webhook of a Slack channel | Secret of the `slack-alerts` environment, which deploys from `main` only | `failure-notice.yml`, to post one line when a workflow run on `main` fails or times out | It posts to that channel and reads nothing |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` | A Cloudflare API token and the account id | Secrets of the `docs-cloudflare` environment, limited to `main` | Nothing. No workflow reads them since this repository stopped publishing a docs site (tracker: M3L-298). They are deleted with the environment | The token is limited to Workers Scripts and Routes on the `monte3l.com` zone, with an expiry of at most one year |
-| `GITLEAKS_LICENSE` | The license key of a secret scanner this repository no longer runs | Organization secret, visible to selected repositories, this one included | Nothing. No workflow here reads it since Betterleaks became the only scanner (tracker: M3L-285). It exists until the organization deletes it | It licenses a scanner and authenticates to nothing else |
 | `GITHUB_TOKEN` | GitHub's automatic per-run token | Created for each run | Every workflow | Every workflow sets `permissions:` at the top, a job that needs a write scope sets its own block, and the repository default is read-only |
 
 ### Storing
@@ -116,7 +117,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 - Secret scanning and push protection are on, and Betterleaks scans every pull request and push to `main` and runs weekly in full (`secret-scan.yml`, `.betterleaks.toml`). It needs no secret.
 
 > [!NOTE]
-> The janitor and release App secrets and the Slack webhook are secrets of the `env-janitor`, `release` and `slack-alerts` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. `GITLEAKS_LICENSE` is the one **organization** Actions secret still shared with this repository. No workflow uses it, but until it is deleted GitHub makes it available to every workflow in the repository, on any branch. Review does not protect it: a workflow on a branch can read it before anyone approves a pull request. Write access is therefore access to it (see [`GOVERNANCE.md`](GOVERNANCE.md#granting-access)).
+> The janitor and release App secrets and the Slack webhook are secrets of the `env-janitor`, `release` and `slack-alerts` environments, each limited to `main`, so only a job running on `main` in that environment can read them. The unused Cloudflare secrets in the `docs-cloudflare` environment are held the same way until the environment is deleted. No organization secret of those names is shared with this repository. The Dependabot App keys are **organization Dependabot secrets**, because a run that Dependabot starts reads no Actions or environment secret. No other run can read them. No **organization** Actions secret is shared with this repository.
 
 ### Accessing
 
@@ -128,8 +129,7 @@ As of 2026-11-26, read from the workflows and from the GitHub API, which lists s
 1. **At once** when a secret is exposed or suspected to be, or when someone with access to it leaves or loses a device that held a key.
 2. **A credential that can expire is issued with an expiry of at most one year.** None is in use. The unused Cloudflare token is deleted, not renewed.
 3. **A credential that cannot expire is replaced at least once a year.** That includes the three GitHub App private keys. For the janitor and release Apps, generate a new key in the App's settings, store it with [`bin/env-secrets.sh`](https://github.com/monte3l/.github/blob/main/bin/env-secrets.sh)` set JANITOR_APP_PRIVATE_KEY` or `set RELEASE_APP_PRIVATE_KEY`, which writes it to the `env-janitor` or `release` environment of every repository that has one. Those two keys were last rotated on 2026-12-01 and are next due on 2027-12-01. An owner stores the Dependabot App's new key in the organization's Dependabot secrets, which that script does not write. Prove the new key as the table below says, and delete the old one after that.
-4. **`GITLEAKS_LICENSE`** is deleted, not renewed, because no workflow here uses it.
-5. A rotation is recorded in the PR or issue that makes it, never with the value.
+4. A rotation is recorded in the PR or issue that makes it, never with the value.
 
 | Key | What proves the new one in this repository |
 | --- | --- |
@@ -141,7 +141,7 @@ To compare this inventory with what is set, list names and dates with `gh api or
 
 ### If one is exposed
 
-Revoke it at the source first (the App's private key, the Slack webhook, the license, or the unused Cloudflare token), then replace it and update the GitHub secret. Prove a new App key as the table under "Rotating" says. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
+Revoke it at the source first (the App's private key, the Slack webhook, or the unused Cloudflare token), then replace it and update the GitHub secret. Prove a new App key as the table under "Rotating" says. Review the runs since the exposure. If it could have changed the catalog, handle it as a vulnerability report under "Response process".
 
 ## Packages installed in CI
 
@@ -155,7 +155,7 @@ Background, not policy: this explains the Scorecard results for anyone who looks
 
 | Check | Score | Why it stays |
 | --- | --- | --- |
-| Branch-Protection | 8 | The next tier asks for two approvals and a code-owner review. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Code-owner review is off because the Dependabot auto-merge App cannot be a code owner, and its approval must count for a patch or minor update. The ruleset does require one approval, approval of the last push, stale-review dismissal, resolved review threads, the required checks, no new CodeQL alert of error severity or of high or critical security severity, and signed commits, and it blocks force-pushes and deletion. A branch need not be up to date itself: a merge queue tests each PR on top of `main`, which Scorecard counts as the same protection |
+| Branch-Protection | 8 | The next tier asks for two approvals and a code-owner review. The organization has two members, so a PR has one reviewer who is not its author, and requiring two would block every merge unless a standing bypass existed. The `main` ruleset has an empty bypass list on purpose. Code-owner review is off because the Dependabot auto-merge App cannot be a code owner, and its approval must count for a patch or minor update. The ruleset does require one approval, approval of the last push, stale-review dismissal, resolved review threads, the required checks, no new CodeQL alert of error severity or of high or critical security severity (GitHub does not apply this one to a Dependabot pull request), and signed commits, and it blocks force-pushes and deletion. A branch need not be up to date itself: a merge queue tests each PR on top of `main`, which Scorecard counts as the same protection |
 | Maintained | 0 | Scorecard scores any repository under 90 days old as 0. This one was created on 2026-10-20, so it resolves itself in January 2027 |
 
 The `lint` and `property` lanes of `verify.yml` also install packages (`eslint` and `fast-check`, with their dependencies). Both also install with `--ignore-scripts` from a committed lockfile, hold read-only permissions and no secrets, and are Dependabot-tracked with a one-week cooldown. The scripts in `bin/` still use only the Node standard library.
