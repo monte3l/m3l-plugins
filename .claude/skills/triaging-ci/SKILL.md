@@ -84,7 +84,7 @@ results of the lanes, so read the failing lane, not `verify`:
 | `Verify (Node 24, previous LTS)`, `Verify (Node 22, Maintenance LTS)` | On that Node major: `node --test "tests/*.test.mjs"`, the property tests, `node bin/check.mjs` |
 | `DCO sign-off` | `git log --format=%B -1 <sha> \| git interpret-trailers --parse --no-divider`; fix with `git commit --amend -s --no-edit` |
 
-For another workflow (`Commit lint`, `Dependency Review`, `Gitleaks`, `REUSE`,
+For another workflow (`Commit lint`, `Dependency Review`, `Secret scan`, `REUSE`,
 `Workflow lint`, `Pins`, `ScanCode`), read the failing step in its file under
 `.github/workflows/`: a `run:` line is the reproduction command.
 

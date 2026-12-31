@@ -52,7 +52,7 @@ Every network or parse failure throws, so a caller fails closed. Nothing in `bin
         |    3. rewrite ref, sha, description; add the CHANGELOG line
         v
  pull request, committed through the API as the App (so GitHub signs it)
-        |  required checks run: verify, Dependency Review, CodeQL, Gitleaks, DCO sign-off
+        |  required checks run: verify, Dependency Review, CodeQL, Secret scan, DCO sign-off, Commit lint
         v
  an owner approves and merges -> the pin is live
 ```
@@ -69,7 +69,6 @@ Every workflow starts with `permissions: {}` or `contents: read`, except `scorec
 | --- | --- | --- | --- |
 | `verify.yml` | push to `main`, pull request, merge queue | Nothing | None |
 | `dependency-review.yml` | pull request | Nothing | None |
-| `gitleaks.yml` | push, pull request, weekly, manual | Nothing | `GITLEAKS_LICENSE` |
 | `secret-scan.yml` | push to `main`, pull request, weekly, manual, merge queue | Nothing | None |
 | `reuse.yml`, `workflow-lint.yml` | push, pull request | Nothing | None |
 | `commit-lint.yml` | pull request, including an edit of its title | Nothing | None |
