@@ -78,7 +78,7 @@ Every workflow starts with `permissions: {}` or `contents: read`, except `scorec
 | `labeler.yml` | pull request | `pull-requests: write`, labels only | None |
 | `scorecard.yml` | push to `main`, weekly, manual | `security-events: write`, `id-token: write` | None |
 | `pins.yml` | daily, `release-published`, manual | `issues: write` in `check`. `bump` mints a repository-scoped App token with `contents: write` and `pull-requests: write` | `RELEASE_APP_*` |
-| `dependabot-automerge.yml` | pull request from Dependabot | Nothing itself. The shared `monte3l/.github` workflow it calls mints an App token that approves a patch or minor update and turns on auto-merge, or labels a major `major-update` | `DEPENDABOT_APP_*` (organization Dependabot secrets) |
+| `dependabot-automerge.yml` | pull request from Dependabot | Nothing itself. The shared `monte3l/.github` workflow it calls mints an App token that approves a patch or minor update and turns on auto-merge, or labels a major `major-update`. A patch or minor update to a [sensitive tool or folder](https://github.com/monte3l/.github/blob/main/blueprint/README.md#dependabot-auto-merge) gets neither and waits for an owner | `DEPENDABOT_APP_*` (organization Dependabot secrets) |
 | `environments.yml` | weekly, manual | Mints an App token that deletes stale GitHub environments | `JANITOR_APP_*`, secrets of the `env-janitor` environment, restricted to `main` |
 | `failure-notice.yml` | a run of any other workflow on `main` that fails or times out | Nothing. Posts one line to Slack | `SLACK_ALERTS_WEBHOOK_URL`, secret of the `slack-alerts` environment, restricted to `main` |
 

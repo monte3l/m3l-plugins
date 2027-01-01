@@ -13,15 +13,19 @@ updates:
     labels:
       - dependencies
     # Minor and patch updates arrive as one grouped pull request per entry,
-    # which the dependabot-automerge workflow approves and merges. A major
-    # update stays a pull request of its own and waits for a person.
+    # which the dependabot-automerge workflow approves and merges, unless it
+    # updates a sensitive tool or folder: then the whole group waits for a
+    # person. A major update stays a pull request of its own and waits for a
+    # person too. The sensitive tools and folders are listed under "Dependabot
+    # auto-merge" in monte3l/.github blueprint/README.md.
     groups:
       minor-and-patch:
         update-types: [minor, patch]
 
   # tools/ci/ pins the Claude Code version verify.yml installs. A bump
-  # can change how the plugin is validated, so it arrives as a reviewed PR with
-  # a one-day cooldown.
+  # can change how the plugin is validated, so it arrives as a PR with a one-day
+  # cooldown. Claude Code is a sensitive tool, so every bump to it, patch and
+  # minor ones included, waits for an owner.
   - package-ecosystem: npm
     directory: /tools/ci
     schedule:
@@ -38,8 +42,10 @@ updates:
 
   # tools/dev/ pins the ESLint version the `lint` lane runs, and
   # tests/property/ pins fast-check. Both are test-time tools, never shipped,
-  # but a bump can change what the lanes report, so each arrives as a reviewed
-  # PR with a one-week cooldown.
+  # but a bump can change what the lanes report, so each arrives as a PR with a
+  # one-week cooldown. The auto-merge App approves a patch or minor bump, which
+  # then merges without a person once the required checks pass. A major one waits
+  # for an owner.
   - package-ecosystem: npm
     directory: /tools/dev
     schedule:
