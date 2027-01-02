@@ -16,8 +16,8 @@
         "source": "git-subdir",
         "url": "https://github.com/monte3l/m3l-groundwork.git",
         "path": "packages/plugin",
-        "ref": "@monte3l/groundwork@1.11.0",
-        "sha": "e4734732f1c64ae7a82de435bfb70181ce07d2a8"
+        "ref": "@monte3l/groundwork@1.11.2",
+        "sha": "46fc2266709b5a8fd76cc6268005a9e65a3764e7"
       },
       "metadata": {
         "m3l": {
@@ -34,8 +34,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-prompt-optimizer.git",
-        "ref": "m3l-prompt-optimizer--v1.2.0",
-        "sha": "2ccf1bc0db0fd4a8ddbbd861b64e5c846c7fe4b3"
+        "ref": "m3l-prompt-optimizer--v1.2.1",
+        "sha": "64e382b7bfd8de8eb9bd97aa088fcf6ebeab36a0"
       },
       "metadata": {
         "m3l": {
@@ -70,8 +70,8 @@
       "source": {
         "source": "url",
         "url": "https://github.com/monte3l/m3l-mentor.git",
-        "ref": "m3l-mentor--v2.3.0",
-        "sha": "cd2dada20f8d4cf6ac938f4301a5ba7634da0cef"
+        "ref": "m3l-mentor--v2.3.1",
+        "sha": "86f5fabc261ba7ad2184032d3bace415bb49b2b5"
       },
       "metadata": {
         "m3l": {
